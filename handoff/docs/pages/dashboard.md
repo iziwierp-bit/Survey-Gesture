@@ -26,17 +26,17 @@ The lower sections open and close, and the page remembers which were open for th
 
 For the chosen period and location:
 
-| Data | Used by |
-|---|---|
-| Surveys started and finished, by day | Summary, chart, journey |
-| Customers reaching each step | The tablet survey |
-| Count of each answer for each step | Every card |
-| Count of each reason code (`PRICE`, `QUALITY`, `CHOICE`, `BRAND`) and the follow-up answers | Reason and follow-up |
-| Mobile numbers given, consent ticks | Mobile number |
-| Returning customers recognised, product answers | Product question |
-| Newest comments with location, time and emoji answer | Written comment |
-| The same figures for each location | Locations ranking |
-| The previous period's figures | The change badges |
+| Data                                                                                        | Used by                 |
+| ------------------------------------------------------------------------------------------- | ----------------------- |
+| Surveys started and finished, by day                                                        | Summary, chart, journey |
+| Customers reaching each step                                                                | The tablet survey       |
+| Count of each answer for each step                                                          | Every card              |
+| Count of each reason code (`PRICE`, `QUALITY`, `CHOICE`, `BRAND`) and the follow-up answers | Reason and follow-up    |
+| Mobile numbers given, consent ticks                                                         | Mobile number           |
+| Returning customers recognised, product answers                                             | Product question        |
+| Newest comments with location, time and emoji answer                                        | Written comment         |
+| The same figures for each location                                                          | Locations ranking       |
+| The previous period's figures                                                               | The change badges       |
 
 ## Rules
 

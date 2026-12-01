@@ -1,8 +1,9 @@
 "use strict";
-// ---------- Stores: locations, the divisions inside them, and the kiosks inside a division.
-// A location is a branch or a city. A division is a part of a location: a store, a floor or a department.
-// A kiosk is one tablet, and it sits in one division. The locations and kiosks that have answers come from the
-// sample data (D.locs, D.devices). What the admin adds here lives in this preview only and has no answers yet.
+// ---------- Stores: locations, the divisions inside them, and the kiosks inside a division. A
+// location is a branch or a city. A division is a part of a location: a store, a floor or a
+// department. A kiosk is one tablet, and it sits in one division. The locations and kiosks that
+// have answers come from the sample data (D.locs, D.devices). What the admin adds here lives in
+// this preview only and has no answers yet.
 const SMODE = ["Touch and camera", "Only touch", "Only camera"],
   SPAGE = { loc: "locations", div: "divisions", kiosk: "kiosk" };
 const SWORD = {
@@ -10,8 +11,9 @@ const SWORD = {
   div: ["New division", "Add division", "It shows under its location, ready for its first kiosk."],
   kiosk: ["New kiosk", "Create kiosk", "The system makes a machine code and a password for the tablet."],
 };
-// open = the add form that is open (loc, div, kiosk). f = what is typed in it. pw = the one password on show:
-// {id, v}. modeFor = the kiosk whose answer mode is being changed. seq feeds new ids and sample passwords.
+// open = the add form that is open (loc, div, kiosk). f = what is typed in it. pw = the one
+// password on show: {id, v}. modeFor = the kiosk whose answer mode is being changed. seq feeds new
+// ids and sample passwords.
 const ST = {
   open: null,
   err: "",
@@ -23,7 +25,8 @@ const ST = {
   modeFor: null,
   seq: 0,
 };
-// the sample: 5 locations, 6 divisions, 8 kiosks. DIVOF says which division of its location each kiosk sits in.
+// the sample: 5 locations, 6 divisions, 8 kiosks. DIVOF says which division of its location each
+// kiosk sits in.
 (function () {
   const CODE = ["RUH", "JED", "DMM", "MAK", "MED"],
     DIVOF = [[0, 0], [0, 1], [0, 0], [0], [0]],
@@ -92,26 +95,49 @@ function sform(kind) {
     W = SWORD[kind],
     opt = (a, cur) =>
       a.map((x) => `<option value="${x.id}"${x.id === cur ? " selected" : ""}>${esc(x.n)}</option>`).join("");
-  const locSel = `<label class="lbl">Location<select class="inp" data-sf="loc">${opt(ST.locs, f.loc)}</select></label>`;
+  const locSel =
+    `<label class="lbl">Location` +
+    `<select class="inp" data-sf="loc">${opt(ST.locs, f.loc)}</select></label>`;
   let h,
     ok = true,
     hint = W[2];
   if (kind === "loc")
-    h = `<label class="lbl">Name of the location<input class="inp" data-sf="n" value="${esc(f.n)}" placeholder="A city or a branch" autocomplete="off"></label>`;
+    h =
+      `<label class="lbl">Name of the location<input class="inp" data-sf="n" ` +
+      `value="${esc(f.n)}" placeholder="A city or a branch" autocomplete="off"></label>`;
   else if (kind === "div")
     h =
       locSel +
-      `<label class="lbl">Name of the division<input class="inp" data-sf="n" value="${esc(f.n)}" placeholder="A store, a floor or a department" autocomplete="off"></label>`;
+      `<label class="lbl">Name of the division<input class="inp" data-sf="n" ` +
+      `value="${esc(f.n)}" placeholder="A store, a floor or a department" ` +
+      `autocomplete="off"></label>`;
   else {
     const dv = sdivsOf(f.loc);
     ok = dv.length > 0;
     if (!ok) hint = `${sloc(f.loc).n} has no division yet. Add a division first.`;
     h =
       locSel +
-      `<label class="lbl">Division<select class="inp" data-sf="div"${ok ? "" : " disabled"}>${ok ? opt(dv, f.div) : "<option>No division yet</option>"}</select></label><label class="lbl">Name of the kiosk<input class="inp" data-sf="n" value="${esc(f.n)}" placeholder="Such as Kiosk 3, or where it stands" autocomplete="off"></label>` +
-      `<div class="fby"><span>Customers answer by</span><div class="seg" role="group" aria-label="How customers answer">${SMODE.map((m, i) => `<button type="button" aria-pressed="${f.mode === i}" data-smode="${i}">${m}</button>`).join("")}</div></div>`;
+      `<label class="lbl">Division<select class="inp" data-sf="div"${ok ? "" : " disabled"}>` +
+      (ok ? opt(dv, f.div) : "<option>No division yet</option>") +
+      `</select></label><label class="lbl">Name of the kiosk<input class="inp" data-sf="n" ` +
+      `value="${esc(f.n)}" placeholder="Such as Kiosk 3, or where it stands" ` +
+      `autocomplete="off"></label>` +
+      `<div class="fby"><span>Customers answer by</span>` +
+      `<div class="seg" role="group" aria-label="How customers answer">` +
+      SMODE.map(
+        (m, i) => `<button type="button" aria-pressed="${f.mode === i}" data-smode="${i}">${m}</button>`,
+      ).join("") +
+      `</div></div>`;
   }
-  box.innerHTML = `<section class="card addbox" role="group" aria-label="${W[0]}"><h2 class="q">${W[0]}</h2><div class="agrid">${h}</div>${ST.err ? `<p class="serr" role="alert">${esc(ST.err)}</p>` : ""}<div class="foot"><p class="mu sm">${esc(hint)}</p><div class="acts"><button class="ghost" type="button" data-sclose style="margin:0">Cancel</button><button class="btn" type="button" data-sadd="${kind}" data-ok="${ok ? 1 : 0}"${ok && f.n.trim() ? "" : " disabled"}>${W[1]}</button></div></div></section>`;
+  box.innerHTML =
+    `<section class="card addbox" role="group" aria-label="${W[0]}">` +
+    `<h2 class="q">${W[0]}</h2><div class="agrid">${h}</div>` +
+    (ST.err ? `<p class="serr" role="alert">${esc(ST.err)}</p>` : "") +
+    `<div class="foot"><p class="mu sm">${esc(hint)}</p><div class="acts">` +
+    `<button class="ghost" type="button" data-sclose style="margin:0">Cancel</button>` +
+    `<button class="btn" type="button" data-sadd="${kind}" data-ok="${ok ? 1 : 0}"` +
+    (ok && f.n.trim() ? "" : " disabled") +
+    `>${W[1]}</button></div></div></section>`;
 }
 // open a form. pre = {loc, div}: the place it is opened for, when it is opened from a row.
 function sopen(kind, pre) {
@@ -206,15 +232,41 @@ function renderDivs() {
   let h = "";
   ST.locs.forEach((l) => {
     const dv = sdivsOf(l.id);
-    h += `<tr class="sgrp" data-loc="${l.id}"><td colspan="5"><span class="b">${esc(l.n)}</span><span class="mu sm">${dv.length ? smany(dv.length, "division") : "No division yet"}</span>${dv.length ? "" : `<button class="ghost" type="button" data-sdivfor="${l.id}" style="margin:0">Add a division</button>`}</td></tr>`;
+    h +=
+      `<tr class="sgrp" data-loc="${l.id}"><td colspan="5"><span class="b">${esc(l.n)}</span>` +
+      `<span class="mu sm">` +
+      (dv.length ? smany(dv.length, "division") : "No division yet") +
+      `</span>` +
+      (dv.length
+        ? ""
+        : `<button class="ghost" type="button" data-sdivfor="${l.id}" style="margin:0">Add a ` +
+          `division</button>`) +
+      `</td></tr>`;
     dv.forEach((d) => {
       const ks = skiosksOf(d.id),
         done = ks.reduce((n, k) => n + (k.t || 0), 0),
         off = ks.filter((k) => !k.on && !k.wait).length,
         wait = ks.filter((k) => k.wait).length;
       h +=
-        `<tr data-div="${d.id}" data-locname="${esc(l.n)}" data-kiosks="${ks.length}" data-done="${done}"><td><span class="dn b">${esc(d.n)}</span></td><td>${ks.length ? smany(ks.length, "kiosk") + (off ? `<span class="mu">, ${off} offline</span>` : "") + (wait ? `<span class="mu">, ${wait} waiting</span>` : "") : '<span class="mu">No kiosk yet</span>'}</td><td>${done ? fmt(done) : '<span class="mu">No answers yet</span>'}</td>` +
-        `<td><button class="ghost" type="button" data-skiosk="${d.id}" style="margin:0">Add a kiosk</button></td><td><button class="ghost sdel" type="button" data-sdel="div:${d.id}" style="margin:0"${ks.length ? ' aria-disabled="true" data-tt="It holds kiosks" data-tip="Remove its kiosks first. A division with kiosks cannot be removed."' : ""}>Remove</button></td></tr>`;
+        `<tr data-div="${d.id}" data-locname="${esc(l.n)}" data-kiosks="${ks.length}" ` +
+        `data-done="${done}"><td><span class="dn b">${esc(d.n)}</span></td><td>` +
+        (ks.length
+          ? smany(ks.length, "kiosk") +
+            (off ? `<span class="mu">, ${off} offline</span>` : "") +
+            (wait ? `<span class="mu">, ${wait} waiting</span>` : "")
+          : '<span class="mu">No kiosk yet</span>') +
+        `</td><td>` +
+        (done ? fmt(done) : '<span class="mu">No answers yet</span>') +
+        `</td>` +
+        `<td>` +
+        `<button class="ghost" type="button" data-skiosk="${d.id}" style="margin:0">Add a kiosk` +
+        `</button></td><td>` +
+        `<button class="ghost sdel" type="button" data-sdel="div:${d.id}" style="margin:0"` +
+        (ks.length
+          ? ' aria-disabled="true" data-tt="It holds kiosks" data-tip="Remove its kiosks first. A ' +
+            'division with kiosks cannot be removed."'
+          : "") +
+        `>Remove</button></td></tr>`;
     });
   });
   $("#divRows").innerHTML = h;
@@ -223,31 +275,64 @@ function renderKiosks() {
   const on = ST.kiosks.filter((k) => k.on).length,
     wait = ST.kiosks.filter((k) => k.wait).length;
   $("#devSum").textContent =
-    `${on} of ${ST.kiosks.length} kiosks are online right now.${wait ? ` ${wait} ${wait === 1 ? "is waiting for its tablet" : "are waiting for their tablets"}.` : ""} Each tablet signs in once with its machine code and password.`;
+    `${on} of ${ST.kiosks.length} kiosks are online right now.` +
+    (wait
+      ? ` ${wait} ` + (wait === 1 ? "is waiting for its tablet" : "are waiting for their tablets") + `.`
+      : "") +
+    ` Each tablet signs in once with its machine code and password.`;
   $("#devs").innerHTML = ST.kiosks
     .map((k) => {
       const d = sdiv(k.div),
         l = sloc(d.loc),
         pw = ST.pw && ST.pw.id === k.id ? ST.pw.v : "";
       return (
-        `<section class="card dev lift${k.wait ? " wait" : ""}" data-kiosk="${k.id}"><div class="kl"><span class="kic">${ic("kiosk", 18)}</span><span class="kn">${esc(l.n)} · ${esc(k.n)}</span></div>` +
-        `<div class="kr"><span class="mu">Division</span><span class="b">${esc(d.n)}</span></div>` +
-        `<div class="kr"><span class="mu">Status</span>${k.wait ? '<span class="st wt"><i></i>Waiting for the tablet</span>' : `<span class="st${k.on ? "" : " off"}"><i></i>${k.on ? "Online" : "Offline since 09:12"}</span>`}</div>` +
-        `<div class="kr" data-tt="Machine code" data-tip="Typed into the tablet once, on its first screen, together with the password."><span class="mu">Machine code</span><span class="b kcode">${k.code}</span></div>` +
-        `<div class="kr" data-tt="How customers answer" data-tip="Touch and camera, only touch, or only camera. The tablet shows the matching screens."><span class="mu">Answer by</span><span class="b">${SMODE[k.mode]}</span></div>` +
-        `<div class="kr"><span class="mu">Finished this month</span><span class="b">${k.t ? fmt(k.t) : k.wait ? "None yet" : "0"}</span></div>` +
+        `<section class="card dev lift${k.wait ? " wait" : ""}" data-kiosk="${k.id}">` +
+        `<div class="kl"><span class="kic">${ic("kiosk", 18)}</span>` +
+        `<span class="kn">${esc(l.n)} · ${esc(k.n)}</span></div>` +
+        `<div class="kr"><span class="mu">Division</span>` +
+        `<span class="b">${esc(d.n)}</span></div>` +
+        `<div class="kr"><span class="mu">Status</span>` +
+        (k.wait
+          ? '<span class="st wt"><i></i>Waiting for the tablet</span>'
+          : `<span class="st${k.on ? "" : " off"}">` +
+            `<i></i>${k.on ? "Online" : "Offline since 09:12"}</span>`) +
+        `</div>` +
+        `<div class="kr" data-tt="Machine code" data-tip="Typed into the tablet once, on its ` +
+        `first screen, together with the password."><span class="mu">Machine code</span>` +
+        `<span class="b kcode">${k.code}</span></div>` +
+        `<div class="kr" data-tt="How customers answer" data-tip="Touch and camera, only ` +
+        `touch, or only camera. The tablet shows the matching screens.">` +
+        `<span class="mu">Answer by</span><span class="b">${SMODE[k.mode]}</span></div>` +
+        `<div class="kr"><span class="mu">Finished this month</span>` +
+        `<span class="b">${k.t ? fmt(k.t) : k.wait ? "None yet" : "0"}</span></div>` +
         (pw
-          ? `<div class="pwbox" role="status"><span class="mu sm">Password, shown once</span><span class="pwv">${pw}</span><span class="mu sm">Type the machine code and this password on the tablet's first screen.</span><button class="ghost" type="button" data-spwok="${k.id}">I have typed it in</button></div>`
+          ? `<div class="pwbox" role="status"><span class="mu sm">Password, shown once</span>` +
+            `<span class="pwv">${pw}</span><span class="mu sm">Type the machine code and this ` +
+            `password on the tablet's first screen.</span>` +
+            `<button class="ghost" type="button" data-spwok="${k.id}">I have typed it in</button>` +
+            `</div>`
           : "") +
         (ST.modeFor === k.id
-          ? `<div class="seg" role="group" aria-label="How customers answer">${SMODE.map((m, i) => `<button type="button" aria-pressed="${k.mode === i}" data-skmode="${k.id}:${i}">${m}</button>`).join("")}</div>`
+          ? `<div class="seg" role="group" aria-label="How customers answer">` +
+            SMODE.map(
+              (m, i) =>
+                `<button type="button" aria-pressed="${k.mode === i}" data-skmode="${k.id}:${i}">${m}` +
+                `</button>`,
+            ).join("") +
+            `</div>`
           : "") +
-        `<div class="foot"><button class="ghost" type="button" data-sreset="${k.id}">Reset password</button><button class="ghost" type="button" data-smodefor="${k.id}" aria-expanded="${ST.modeFor === k.id}">Change mode</button>${k.wait ? `<button class="ghost sdel" type="button" data-sdel="kiosk:${k.id}">Remove</button>` : ""}</div></section>`
+        `<div class="foot">` +
+        `<button class="ghost" type="button" data-sreset="${k.id}">Reset password</button>` +
+        `<button class="ghost" type="button" data-smodefor="${k.id}" ` +
+        `aria-expanded="${ST.modeFor === k.id}">Change mode</button>` +
+        (k.wait ? `<button class="ghost sdel" type="button" data-sdel="kiosk:${k.id}">Remove</button>` : "") +
+        `</div></section>`
       );
     })
     .join("");
 }
-// locations the admin added: a row for each under the sample locations (called after every drawing of that list)
+// locations the admin added: a row for each under the sample locations (called after every drawing
+// of that list)
 function renderNewLocs() {
   const tb = $("#locRows2");
   if (!tb) return;
@@ -258,7 +343,11 @@ function renderNewLocs() {
       .filter((l) => l.added)
       .map(
         (l) =>
-          `<tr class="newloc" data-loc="${l.id}"><td><span class="b">${esc(l.n)}</span></td><td colspan="4"><span class="mu">No answers yet. ${sdivsOf(l.id).length ? smany(sdivsOf(l.id).length, "division") : "No division yet"}.</span></td><td><button class="ghost" type="button" data-sdivfor="${l.id}" style="margin:0">Add a division</button></td></tr>`,
+          `<tr class="newloc" data-loc="${l.id}"><td><span class="b">${esc(l.n)}</span></td>` +
+          `<td colspan="4"><span class="mu">No answers yet. ` +
+          (sdivsOf(l.id).length ? smany(sdivsOf(l.id).length, "division") : "No division yet") +
+          `.</span></td><td><button class="ghost" type="button" data-sdivfor="${l.id}" ` +
+          `style="margin:0">Add a division</button></td></tr>`,
       )
       .join(""),
   );
@@ -278,7 +367,8 @@ function sgoOpen(kind, pre) {
 }
 document.addEventListener("click", (e) => {
   const t = e.target.closest(
-    "[data-sopen],[data-sclose],[data-sadd],[data-smode],[data-sdel],[data-skiosk],[data-sdivfor],[data-sreset],[data-spwok],[data-smodefor],[data-skmode]",
+    "[data-sopen],[data-sclose],[data-sadd],[data-smode],[data-sdel],[data-skiosk]," +
+      "[data-sdivfor],[data-sreset],[data-spwok],[data-smodefor],[data-skmode]",
   );
   if (!t) return;
   const d = t.dataset;
@@ -309,7 +399,7 @@ document.addEventListener("click", (e) => {
     ST.modeFor = ST.modeFor === d.smodefor ? null : d.smodefor;
     renderKiosks();
     const b = $(
-      `#devs [data-kiosk="${d.smodefor}"] ${ST.modeFor ? '.seg [aria-pressed="true"]' : "[data-smodefor]"}`,
+      `#devs [data-kiosk="${d.smodefor}"] ` + (ST.modeFor ? '.seg [aria-pressed="true"]' : "[data-smodefor]"),
     );
     if (b) b.focus();
   } else if (d.skmode) {
@@ -322,7 +412,8 @@ document.addEventListener("click", (e) => {
     if (b) b.focus();
   }
 });
-// typing does not draw the form again, so the field keeps its focus: only the button and the message follow
+// typing does not draw the form again, so the field keeps its focus: only the button and the
+// message follow
 document.addEventListener("input", (e) => {
   const t = e.target;
   if (!t.dataset || t.dataset.sf !== "n" || !ST.open) return;

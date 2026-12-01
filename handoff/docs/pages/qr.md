@@ -18,10 +18,10 @@ The Form tab has the step list on the left, a working phone preview in the middl
 
 The first step asks the customer to choose.
 
-| Path | Steps | Ends with |
-|---|---|---|
-| Complaint | What it is about, what happened, name and mobile number | A ticket number |
-| Feedback | Emoji rating, the client's own questions, written comment, name and mobile number | A thank-you |
+| Path      | Steps                                                                             | Ends with       |
+| --------- | --------------------------------------------------------------------------------- | --------------- |
+| Complaint | What it is about, what happened, name and mobile number                           | A ticket number |
+| Feedback  | Emoji rating, the client's own questions, written comment, name and mobile number | A thank-you     |
 
 The admin can switch optional steps off, edit questions and answers, and add own questions to the feedback
 path. A feedback form keeps at least one question switched on. Feedback never uses complaint wording.

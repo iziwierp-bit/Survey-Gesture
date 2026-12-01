@@ -11,12 +11,12 @@ one customer, however many ways they arrive.
 
 **Where do your customers come from?** Four tiles, each with a status chip and a count:
 
-| Tile | Status in the prototype | Button |
-|---|---|---|
-| Tablets and QR forms | On, always | None |
-| Upload a file | Uploaded | Upload a file |
-| POS or ERP | Not connected, then "Being set up" after a request | Connect, then See the request |
-| API | Not connected | Open the API details |
+| Tile                 | Status in the prototype                            | Button                        |
+| -------------------- | -------------------------------------------------- | ----------------------------- |
+| Tablets and QR forms | On, always                                         | None                          |
+| Upload a file        | Uploaded                                           | Upload a file                 |
+| POS or ERP           | Not connected, then "Being set up" after a request | Connect, then See the request |
+| API                  | Not connected                                      | Open the API details          |
 
 A button opens a panel under the tiles that walks through that way. Esc or the close button shuts it and gives
 the focus back to the button that opened it.
@@ -35,18 +35,21 @@ Your file) and searched by name.
 ## What each action must do
 
 **Upload a file**
+
 1. Accept Excel or CSV with name, mobile number and "agreed to offers".
 2. Read the file and show what was found before anything is saved: rows read, customers to add, and how many
    were left out as repeated numbers, wrong numbers or staff numbers.
 3. Save only after the admin confirms.
 
 **POS or ERP**
+
 1. The admin picks the kind of system (POS, ERP, online store, another system) and names it.
 2. A request goes to the Survey Gesture team, who set the connection up with the client's IT team.
 3. The tile shows "Being set up" until customers start arriving, then its count.
 4. Fields brought for each customer: name, mobile number, agreed to offers, last purchase.
 
 **API**
+
 - Show the address, the fields (`name`, `mobile` with the country code, `agreed_to_offers`, last purchase) and
   an API key. A real key is made when the system is live and is shown once.
 

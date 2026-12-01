@@ -1,5 +1,6 @@
-/* ---------- Stores: Locations, Divisions and Kiosks. The add forms, the list of divisions grouped by location,
-   and a kiosk that waits for its tablet. Colours and parts come from the rest of the portal. */
+/* ---------- Stores: Locations, Divisions and Kiosks. The add forms, the list of divisions
+   grouped by location, and a kiosk that waits for its tablet. Colours and parts come from the
+   rest of the portal. */
 .addbox {
   gap: 14px;
   padding: 20px;
@@ -25,7 +26,8 @@
     sans-serif;
   color: var(--mu);
 }
-/* a choice list keeps its arrow when it has the focus (the focus style of .inp sets a plain background) */
+/* a choice list keeps its arrow when it has the focus (the focus style of .inp sets a plain
+   background) */
 select.inp {
   -webkit-appearance: none;
   appearance: none;

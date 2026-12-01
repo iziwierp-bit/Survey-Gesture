@@ -23,26 +23,26 @@ Organization
 
 ## Location, Division, Kiosk
 
-| Thing | Fields |
-|---|---|
-| Location | id, name, short code (three letters, unique in the organization) |
-| Division | id, location, name (unique inside its location) |
-| Kiosk | id, division, name, machine code, password (stored hashed, shown once), answer mode (touch and camera, only touch, only camera), status (waiting for first sign-in, online, offline), last seen |
+| Thing    | Fields                                                                                                                                                                                          |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Location | id, name, short code (three letters, unique in the organization)                                                                                                                                |
+| Division | id, location, name (unique inside its location)                                                                                                                                                 |
+| Kiosk    | id, division, name, machine code, password (stored hashed, shown once), answer mode (touch and camera, only touch, only camera), status (waiting for first sign-in, online, offline), last seen |
 
 A division that still holds kiosks cannot be removed.
 
 ## Customer
 
-| Field | Notes |
-|---|---|
-| id | |
-| mobile | With the country code. The unique key: the same number is always the same customer |
-| name | May be empty for a tablet answer |
-| source | tablet, QR form, uploaded file, POS or ERP, API. Keep the first source and the date |
-| agreed_to_offers | True only if the customer ticked the box. Offers and WhatsApp messages go only to these |
-| location | Where they were first seen, when known |
-| visits, last_seen, last_answer | For the list |
-| last_purchase | Only when it comes from a POS, an ERP or the API |
+| Field                          | Notes                                                                                   |
+| ------------------------------ | --------------------------------------------------------------------------------------- |
+| id                             |                                                                                         |
+| mobile                         | With the country code. The unique key: the same number is always the same customer      |
+| name                           | May be empty for a tablet answer                                                        |
+| source                         | tablet, QR form, uploaded file, POS or ERP, API. Keep the first source and the date     |
+| agreed_to_offers               | True only if the customer ticked the box. Offers and WhatsApp messages go only to these |
+| location                       | Where they were first seen, when known                                                  |
+| visits, last_seen, last_answer | For the list                                                                            |
+| last_purchase                  | Only when it comes from a POS, an ERP or the API                                        |
 
 The portal never shows a full mobile number in a list: `05•• ••• 8174`.
 
@@ -77,12 +77,12 @@ name, mobile number and the consent tick. A complaint opens a ticket with a numb
 
 ## Draw (Wheel of Fortune)
 
-| Thing | Fields |
-|---|---|
-| Draw | id, name, day and time, licence number, sources included (tablet answers, QR forms, uploaded list), rules, winner message in English and Arabic, status |
-| Prize | draw, name, number of winners, order |
-| Entry | draw, customer, private draw code |
-| Winner | draw, prize, customer, time picked, the list snapshot the pick was made from |
+| Thing  | Fields                                                                                                                                                  |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Draw   | id, name, day and time, licence number, sources included (tablet answers, QR forms, uploaded list), rules, winner message in English and Arabic, status |
+| Prize  | draw, name, number of winners, order                                                                                                                    |
+| Entry  | draw, customer, private draw code                                                                                                                       |
+| Winner | draw, prize, customer, time picked, the list snapshot the pick was made from                                                                            |
 
 Rules that must hold in the real build:
 

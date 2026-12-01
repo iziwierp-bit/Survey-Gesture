@@ -18,19 +18,19 @@ Three columns on a laptop:
 
 ## The steps
 
-| Step | Can be switched off | Notes |
-|---|---|---|
-| Machine code | No | Machine code and password, typed once for each tablet. Both come from Kiosks |
-| Welcome | No | Raise a hand or tap to start |
-| Visit type, Gender, Age | Yes | Can be reordered |
-| Mobile number | No | Fixed place. Consent tick. Can be skipped, and then no offer is sent |
-| AI picks the questions | No | "Welcome back" for a returning customer, "Welcome" for a new one |
-| Emoji question | Yes | Feeds the satisfaction score |
-| Reason for not buying | No | Stored as `PRICE`, `QUALITY`, `CHOICE` or `BRAND` |
-| Follow-up question | Yes | Changes with the reason |
-| Product question | Yes | Only for a returning customer the system recognises |
-| Written comment | Yes | Optional for the customer |
-| Thank you | No | Returns to Welcome after 5 seconds |
+| Step                    | Can be switched off | Notes                                                                        |
+| ----------------------- | ------------------- | ---------------------------------------------------------------------------- |
+| Machine code            | No                  | Machine code and password, typed once for each tablet. Both come from Kiosks |
+| Welcome                 | No                  | Raise a hand or tap to start                                                 |
+| Visit type, Gender, Age | Yes                 | Can be reordered                                                             |
+| Mobile number           | No                  | Fixed place. Consent tick. Can be skipped, and then no offer is sent         |
+| AI picks the questions  | No                  | "Welcome back" for a returning customer, "Welcome" for a new one             |
+| Emoji question          | Yes                 | Feeds the satisfaction score                                                 |
+| Reason for not buying   | No                  | Stored as `PRICE`, `QUALITY`, `CHOICE` or `BRAND`                            |
+| Follow-up question      | Yes                 | Changes with the reason                                                      |
+| Product question        | Yes                 | Only for a returning customer the system recognises                          |
+| Written comment         | Yes                 | Optional for the customer                                                    |
+| Thank you               | No                  | Returns to Welcome after 5 seconds                                           |
 
 ## Data it needs
 

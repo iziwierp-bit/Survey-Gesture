@@ -3,7 +3,11 @@
 function initWin() {
   $$(".btn.win").forEach((b) => {
     b.setAttribute("aria-label", b.dataset.w0);
-    b.innerHTML = `<span class="wic">${ic(b.dataset.wi, 18)}</span><span class="wl"><span class="w0">${b.dataset.w0}</span><span class="w1" aria-hidden="true">${b.dataset.w1.replace("{n}", D.devices.length)}</span></span>`;
+    b.innerHTML =
+      `<span class="wic">${ic(b.dataset.wi, 18)}</span><span class="wl">` +
+      `<span class="w0">${b.dataset.w0}</span>` +
+      `<span class="w1" aria-hidden="true">${b.dataset.w1.replace("{n}", D.devices.length)}` +
+      `</span></span>`;
   });
   fitWin();
 }
@@ -86,9 +90,12 @@ function krender() {
     ? KF.map(
         (a, i) =>
           (a.g !== g ? ((g = a.g), `<p class="kg" role="presentation">${g}</p>`) : "") +
-          `<button type="button" class="ko" role="option" id="ko${i}" aria-selected="${i === KS}" data-ko="${i}" tabindex="-1">${ic(a.i, 18)}<span>${esc(a.t)}</span>${a.h ? `<span class="kh">${a.h}</span>` : ""}</button>`,
+          `<button type="button" class="ko" role="option" id="ko${i}" ` +
+          `aria-selected="${i === KS}" data-ko="${i}" tabindex="-1">${ic(a.i, 18)}` +
+          `<span>${esc(a.t)}</span>${a.h ? `<span class="kh">${a.h}</span>` : ""}</button>`,
       ).join("")
-    : `<p class="kempty" role="status">Nothing matches “${esc(raw)}”. Try a page, a location or a step.</p>`;
+    : `<p class="kempty" role="status">Nothing matches “${esc(raw)}”. Try a page, a location ` +
+      `or a step.</p>`;
   $("#kq").setAttribute("aria-activedescendant", KF.length ? "ko" + KS : "");
   const x = $("#ko" + KS);
   if (x) x.scrollIntoView({ block: "nearest" });

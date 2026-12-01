@@ -5,12 +5,12 @@ Code: `js/03-pages.js`, `js/09-shell.js`, `js/10-events.js`, `css/03-menu.css`, 
 
 ## Side menu
 
-| Group | Pages |
-|---|---|
-| Results | Dashboard, Customers |
-| Collect feedback | Survey flow, QR, Wheel of Fortune |
-| Stores | Kiosks, Locations, Divisions |
-| Bottom | Settings, Support tickets (placeholders) |
+| Group            | Pages                                    |
+| ---------------- | ---------------------------------------- |
+| Results          | Dashboard, Customers                     |
+| Collect feedback | Survey flow, QR, Wheel of Fortune        |
+| Stores           | Kiosks, Locations, Divisions             |
+| Bottom           | Settings, Support tickets (placeholders) |
 
 The active item carries the logo gradient as a marker. Below 900 px wide the menu becomes a drawer opened from
 a menu button. The account block at the bottom shows the organization name and the role.

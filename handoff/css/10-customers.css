@@ -1,5 +1,5 @@
-/* ---------- Customers: the four ways to bring customers in, the panel that explains one of them, and the list.
-   Colours and parts come from the rest of the portal. */
+/* ---------- Customers: the four ways to bring customers in, the panel that explains one of
+   them, and the list. Colours and parts come from the rest of the portal. */
 .csrcs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -13,18 +13,18 @@ Tabs: **Draw** and **Winners** (designed), **People** (placeholder).
 
 The Draw tab has a step list on the left, a working store screen in the middle, and a note on the right.
 
-| Group | Step | What the admin sets |
-|---|---|---|
-| The draw | Draw details | Name, day and time, licence number |
-| The draw | People | Which sources are in: tablet answers, QR forms, the uploaded list |
-| The draw | Prizes and winners | Each prize and how many winners it has. The last prize in the list is drawn first |
-| The draw | Rules | Whether a person may win only once, and whether past winners may join |
-| The store screen | Waiting screen | Shown before the draw is live |
-| The store screen | Wheel | Sound on or off |
-| The store screen | Winner announcement | The message in English and the Arabic line under it |
-| The store screen | Winners board | Every prize with its winner, the top prize first |
-| After the draw | Tell the winner | The winner gets a WhatsApp message with the prize, the store, their draw code and the last day to collect. The cashier scans the code |
-| After the draw | Draw again | Off by default. A prize not collected in 7 days goes back on the wheel for a new spin |
+| Group            | Step                | What the admin sets                                                                                                                   |
+| ---------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| The draw         | Draw details        | Name, day and time, licence number                                                                                                    |
+| The draw         | People              | Which sources are in: tablet answers, QR forms, the uploaded list                                                                     |
+| The draw         | Prizes and winners  | Each prize and how many winners it has. The last prize in the list is drawn first                                                     |
+| The draw         | Rules               | Whether a person may win only once, and whether past winners may join                                                                 |
+| The store screen | Waiting screen      | Shown before the draw is live                                                                                                         |
+| The store screen | Wheel               | Sound on or off                                                                                                                       |
+| The store screen | Winner announcement | The message in English and the Arabic line under it                                                                                   |
+| The store screen | Winners board       | Every prize with its winner, the top prize first                                                                                      |
+| After the draw   | Tell the winner     | The winner gets a WhatsApp message with the prize, the store, their draw code and the last day to collect. The cashier scans the code |
+| After the draw   | Draw again          | Off by default. A prize not collected in 7 days goes back on the wheel for a new spin                                                 |
 
 ## The store screen
 
@@ -39,14 +39,14 @@ The Draw tab has a step list on the left, a working store screen in the middle, 
 
 A read-only list of the winners of this draw, in the order the wheel picked them.
 
-| Column | Shows |
-|---|---|
-| Winner | First name and one letter, as on the store screen |
-| Mobile | The last four digits only |
-| Prize | The prize that spin was for |
-| Picked | The time the system made the pick |
-| Message | Whether the WhatsApp message to the winner was sent, or "Switched off" when Tell the winner is off |
-| Prize collected | Changes to Collected when the cashier scans the winner's draw code |
+| Column          | Shows                                                                                              |
+| --------------- | -------------------------------------------------------------------------------------------------- |
+| Winner          | First name and one letter, as on the store screen                                                  |
+| Mobile          | The last four digits only                                                                          |
+| Prize           | The prize that spin was for                                                                        |
+| Picked          | The time the system made the pick                                                                  |
+| Message         | Whether the WhatsApp message to the winner was sent, or "Switched off" when Tell the winner is off |
+| Prize collected | Changes to Collected when the cashier scans the winner's draw code                                 |
 
 Above the table: how many winners are drawn, and which prizes are still to draw. Before the first spin the tab
 says "No winners yet" and links back to the draw. There are no buttons to add, remove or change a winner, and

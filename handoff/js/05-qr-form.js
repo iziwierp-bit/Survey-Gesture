@@ -1,8 +1,9 @@
 "use strict";
-// ---------- QR form: what a customer fills in on their own phone after scanning the code.
-// Built like the survey flow: the admin edits a step list on the left, tries it on a live preview in the middle,
-// and reads on the right what the system does with each answer. One choice at the start opens one of two paths:
-// a complaint (ends with a ticket number) or feedback (ends with a thank-you).
+// ---------- QR form: what a customer fills in on their own phone after scanning the code. Built
+// like the survey flow: the admin edits a step list on the left, tries it on a live preview in the
+// middle, and reads on the right what the system does with each answer. One choice at the start
+// opens one of two paths: a complaint (ends with a ticket number) or feedback (ends with a
+// thank-you).
 const QG = [
   ["Start", "Every form opens here."],
   ["If they choose Complaint", "A complaint opens a ticket for your team."],
@@ -16,14 +17,16 @@ const QAFTER = [
 const QOWN_MAX = 5,
   QANS_MIN = 2,
   QANS_MAX = 5;
-// the kinds of step that ask the customer something. A feedback form keeps at least one of them switched on.
+// the kinds of step that ask the customer something. A feedback form keeps at least one of them
+// switched on.
 const QASK = ["faces", "choice", "text"];
 // sample ticket number, and the line a customer reads when they sent a complaint without a number:
 // the form must not promise a call that nobody can make
 const QTICKET = "C-1043",
   QNONUM = "Our team will look into it.";
 const QONE =
-  ' aria-disabled="true" data-tt="Always one question" data-tip="A feedback form asks at least one question. Switch another question on first."';
+  ' aria-disabled="true" data-tt="Always one question" data-tip="A feedback form asks at ' +
+  'least one question. Switch another question on first."';
 const QOWNX = "A question of your own. Its answers are counted for the dashboard.";
 const QWHY = {
   start: "Every form starts with this choice.",
@@ -36,15 +39,19 @@ const QSTUB = {
   inbox: [
     "msg",
     "Inbox is next in line",
-    "Every form customers send will be listed here. A complaint opens as a ticket with three steps: Open, In progress, Solved. Feedback is listed to read.",
+    "Every form customers send will be listed here. A complaint opens as a ticket with " +
+      "three steps: Open, In progress, Solved. Feedback is listed to read.",
   ],
   codes: [
     "qr",
     "QR codes is next in line",
-    "One code for each location and division. You will see where each code is published, on a tablet or in print, how many scans and forms it has, and you can download or print it.",
+    "One code for each location and division. You will see where each code is published, " +
+      "on a tablet or in print, how many scans and forms it has, and you can download or " +
+      "print it.",
   ],
 };
-// g = the group in the list: 0 start, 1 complaint path, 2 feedback path. lock = cannot be switched off. own = a question the admin wrote.
+// g = the group in the list: 0 start, 1 complaint path, 2 feedback path. lock = cannot be switched
+// off. own = a question the admin wrote.
 const QRF = {
   tab: "form",
   cur: "start",
@@ -102,7 +109,9 @@ const QRF = {
       req: 1,
       q: "How can we reach you?",
       sub: "We use your number to answer this complaint.",
-      x: "Your team calls or messages this number. It also links the complaint to the same customer on the customer list.",
+      x:
+        "Your team calls or messages this number. It also links the complaint to the same " +
+        "customer on the customer list.",
     },
     {
       id: "cend",
@@ -166,7 +175,9 @@ const QRF = {
       req: 0,
       q: "Would you like to hear from us?",
       sub: "Leave your number to hear about offers.",
-      x: "The number goes on the customer list. Offers may go only to customers who tick the WhatsApp box.",
+      x:
+        "The number goes on the customer list. Offers may go only to customers who tick the " +
+        "WhatsApp box.",
     },
     {
       id: "fend",
@@ -221,9 +232,13 @@ const qtag = (s) =>
         ? '<span class="chip">Your own question</span>'
         : "";
 function qedit(s) {
-  let h = `<label class="lbl">${s.kind === "end" ? "Message" : "Question"}<input class="inp" data-qq="${s.id}" value="${esc(s.q)}"></label>`;
+  let h =
+    `<label class="lbl">${s.kind === "end" ? "Message" : "Question"}` +
+    `<input class="inp" data-qq="${s.id}" value="${esc(s.q)}"></label>`;
   if (s.sub !== undefined && s.kind !== "text")
-    h += `<label class="lbl">Second line<input class="inp" data-qs="${s.id}" value="${esc(s.sub)}"></label>`;
+    h +=
+      `<label class="lbl">Second line` +
+      `<input class="inp" data-qs="${s.id}" value="${esc(s.sub)}"></label>`;
   if (s.o) {
     const w = s.kind === "pick" ? "Choice" : "Answer";
     h +=
@@ -231,20 +246,53 @@ function qedit(s) {
       s.o
         .map(
           (o, j) =>
-            `<div class="orow"><span class="rank">${j + 1}</span><input class="inp" data-qo="${s.id}:${j}" value="${esc(o)}" aria-label="${w} ${j + 1}"></div>`,
+            `<div class="orow"><span class="rank">${j + 1}</span><input class="inp" ` +
+            `data-qo="${s.id}:${j}" value="${esc(o)}" aria-label="${w} ${j + 1}"></div>`,
         )
         .join("");
   }
   if (s.own) {
-    h += `<div class="fby"><span>Customers answer with</span><div class="seg" role="group" aria-label="Kind of answer"><button type="button" aria-pressed="${s.kind === "choice"}" data-qtype="${s.id}:choice">Boxes</button><button type="button" aria-pressed="${s.kind === "faces"}" data-qtype="${s.id}:faces">Faces</button></div></div>`;
+    h +=
+      `<div class="fby"><span>Customers answer with</span>` +
+      `<div class="seg" role="group" aria-label="Kind of answer"><button type="button" ` +
+      `aria-pressed="${s.kind === "choice"}" data-qtype="${s.id}:choice">Boxes</button>` +
+      `<button type="button" aria-pressed="${s.kind === "faces"}" ` +
+      `data-qtype="${s.id}:faces">Faces</button></div></div>`;
     if (s.kind === "choice")
-      h += `<div style="display:flex;gap:8px;align-items:center"><button type="button" class="mini" data-qans="${s.id}:1" aria-label="Add an answer"${s.o.length >= QANS_MAX ? " disabled" : ""}>+</button><button type="button" class="mini" data-qans="${s.id}:-1" aria-label="Remove the last answer"${s.o.length <= QANS_MIN ? " disabled" : ""}>−</button><span class="mu sm">Add or remove an answer, ${QANS_MIN} to ${QANS_MAX}</span></div>`;
-    h += `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="mini" data-qmv="${s.id}:-1" aria-label="Move this question up">${ic("up", 14)}</button><button type="button" class="mini" data-qmv="${s.id}:1" aria-label="Move this question down">${ic("dn", 14)}</button><span class="mu sm">Move up or down</span><button type="button" class="ghost" style="margin:0 0 0 auto" data-qdel="${s.id}"${s.id === qlast() ? QONE : ""}>Remove this question</button></div>`;
+      h +=
+        `<div style="display:flex;gap:8px;align-items:center"><button type="button" ` +
+        `class="mini" data-qans="${s.id}:1" aria-label="Add an answer"` +
+        (s.o.length >= QANS_MAX ? " disabled" : "") +
+        `>+</button><button type="button" class="mini" data-qans="${s.id}:-1" ` +
+        `aria-label="Remove the last answer"` +
+        (s.o.length <= QANS_MIN ? " disabled" : "") +
+        `>−</button>` +
+        `<span class="mu sm">Add or remove an answer, ${QANS_MIN} to ${QANS_MAX}</span></div>`;
+    h +=
+      `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button ` +
+      `type="button" class="mini" data-qmv="${s.id}:-1" aria-label="Move this question ` +
+      `up">${ic("up", 14)}</button><button type="button" class="mini" data-qmv="${s.id}:1" ` +
+      `aria-label="Move this question down">${ic("dn", 14)}</button>` +
+      `<span class="mu sm">Move up or down</span><button type="button" class="ghost" ` +
+      `style="margin:0 0 0 auto" data-qdel="${s.id}"` +
+      (s.id === qlast() ? QONE : "") +
+      `>Remove this question</button></div>`;
   }
   if (s.kind === "who")
-    h += `<div class="swrow"><span>The customer must give a mobile number</span><button type="button" class="sw" role="switch" aria-checked="${!!s.req}" aria-label="The customer must give a mobile number" data-qreq="${s.id}"></button></div><div class="note">${ic(s.id === "fwho" ? "lock" : "info", 18)}<span>${s.id === "fwho" ? "“I agree to receive offers on WhatsApp.” Without this tick, no offer is sent." : "The WhatsApp offers tick is not shown with a complaint."}</span></div>`;
+    h +=
+      `<div class="swrow"><span>The customer must give a mobile number</span><button ` +
+      `type="button" class="sw" role="switch" aria-checked="${!!s.req}" aria-label="The ` +
+      `customer must give a mobile number" data-qreq="${s.id}"></button></div>` +
+      `<div class="note">${ic(s.id === "fwho" ? "lock" : "info", 18)}<span>` +
+      (s.id === "fwho"
+        ? "“I agree to receive offers on WhatsApp.” Without this tick, no offer is sent."
+        : "The WhatsApp offers tick is not shown with a complaint.") +
+      `</span></div>`;
   if (s.id === "cend")
-    h += `<div class="note">${ic("lock", 18)}<span>The system adds the ticket number.${qstep("cwho").req ? "" : ` If the customer leaves no number, the second line reads: “${QNONUM}”`}</span></div>`;
+    h +=
+      `<div class="note">${ic("lock", 18)}<span>The system adds the ticket number.` +
+      (qstep("cwho").req ? "" : ` If the customer leaves no number, the second line reads: “${QNONUM}”`) +
+      `</span></div>`;
   return `<div class="fedit">${h}<p class="mu sm fx">${s.x}</p></div>`;
 }
 function renderQList() {
@@ -257,11 +305,22 @@ function renderQList() {
       only = p && qon(p) && !qon(p === "c" ? "f" : "c"),
       away = p && !qon(p);
     let k = 1;
-    // a path has its own switch beside its name: the admin decides whether customers are offered it at all
+    // a path has its own switch beside its name: the admin decides whether customers are offered it
+    // at all
     const right = p
-      ? `<span class="swrow" style="gap:8px"><span class="mu sm">Offered</span><button type="button" class="sw" role="switch" aria-checked="${!!qon(p)}" aria-label="Offer ${p === "c" ? "complaints" : "feedback"} to customers" data-qpath="${p}"${only ? ' aria-disabled="true" data-tt="Always one choice" data-tip="At least one of the two choices stays on, or the form would have nothing to ask."' : ""}></button></span>`
+      ? `<span class="swrow" style="gap:8px"><span class="mu sm">Offered</span><button ` +
+        `type="button" class="sw" role="switch" aria-checked="${!!qon(p)}" aria-label="Offer ` +
+        (p === "c" ? "complaints" : "feedback") +
+        ` to customers" data-qpath="${p}"` +
+        (only
+          ? ' aria-disabled="true" data-tt="Always one choice" data-tip="At least one of the two ' +
+            'choices stays on, or the form would have nothing to ask."'
+          : "") +
+        `></button></span>`
       : "";
-    h += `<div class="fgh"><div style="flex:1 1 100%;min-width:0"><div class="swrow"><p class="eyebrow">${g[0]}</p>${right}</div><p class="mu sm">${g[1]}</p></div></div>`;
+    h +=
+      `<div class="fgh"><div style="flex:1 1 100%;min-width:0"><div class="swrow">` +
+      `<p class="eyebrow">${g[0]}</p>${right}</div><p class="mu sm">${g[1]}</p></div></div>`;
     QRF.steps
       .filter((s) => s.g === gi)
       .forEach((s) => {
@@ -269,15 +328,37 @@ function renderQList() {
           num = s.id === "start" ? 1 : s.on && !away ? ++k : "–",
           name = s.own ? `Your question ${own.indexOf(s) + 1}` : s.n,
           tag = qtag(s);
-        h += `<div class="frow${QRF.cur === s.id ? " sel" : ""}${s.on ? "" : " off"}${away ? " away" : ""}" data-qrow="${s.id}"><div class="frh"><span class="grip lock" aria-hidden="true"></span><button type="button" class="fname" data-qsel="${s.id}" aria-expanded="${open}"><span class="rank">${num}</span><span class="at"><span class="b">${name}</span><span class="mu sm">${esc(qdesc(s))}</span>${tag ? `<span class="tags">${tag}</span>` : ""}</span></button>${s.lock ? `<span class="lockic" tabindex="0" data-tt="Always on" data-tip="${QWHY[s.id]}">${ic("lock", 16)}</span>` : `<button type="button" class="sw" role="switch" aria-checked="${!!s.on}" aria-label="Ask the step ${name}" data-qsw="${s.id}"${s.id === last ? QONE : ""}></button>`}</div>${open ? qedit(s) : ""}</div>`;
+        h +=
+          `<div class="frow` +
+          (QRF.cur === s.id ? " sel" : "") +
+          `${s.on ? "" : " off"}${away ? " away" : ""}" data-qrow="${s.id}"><div class="frh">` +
+          `<span class="grip lock" aria-hidden="true"></span>` +
+          `<button type="button" class="fname" data-qsel="${s.id}" aria-expanded="${open}">` +
+          `<span class="rank">${num}</span><span class="at"><span class="b">${name}</span>` +
+          `<span class="mu sm">${esc(qdesc(s))}` +
+          `</span>${tag ? `<span class="tags">${tag}</span>` : ""}</span></button>` +
+          (s.lock
+            ? `<span class="lockic" tabindex="0" data-tt="Always on" ` +
+              `data-tip="${QWHY[s.id]}">${ic("lock", 16)}</span>`
+            : `<button type="button" class="sw" role="switch" aria-checked="${!!s.on}" ` +
+              `aria-label="Ask the step ${name}" data-qsw="${s.id}"` +
+              (s.id === last ? QONE : "") +
+              `></button>`) +
+          `</div>${open ? qedit(s) : ""}</div>`;
         if (s.id === addAfter)
           h +=
             own.length < QOWN_MAX
               ? '<button type="button" class="ghost qadd" data-qadd="1">+ Add a question</button>'
-              : `<p class="mu sm">${QOWN_MAX} questions of your own is the most a short form should ask.</p>`;
+              : `<p class="mu sm">${QOWN_MAX} questions of your own is the most a short form should ` +
+                `ask.</p>`;
       });
   });
-  h += `<div class="fgh"><div><p class="eyebrow">After the form is sent</p><p class="mu sm">The system does this by itself.</p></div></div><div class="note col after" style="gap:10px">${QAFTER.map((x, i) => `<div><span class="rank">${i + 1}</span><span>${x}</span></div>`).join("")}</div>`;
+  h +=
+    `<div class="fgh"><div><p class="eyebrow">After the form is sent</p>` +
+    `<p class="mu sm">The system does this by itself.</p></div></div>` +
+    `<div class="note col after" style="gap:10px">` +
+    QAFTER.map((x, i) => `<div><span class="rank">${i + 1}</span><span>${x}</span></div>`).join("") +
+    `</div>`;
   $("#qsteps").innerHTML = h;
 }
 function renderPhone() {
@@ -290,49 +371,109 @@ function renderPhone() {
     sends = path[i + 1] && path[i + 1].kind === "end",
     go = sends ? "Send" : "Next";
   const lang =
-    '<button type="button" class="tlang" data-toast="The Arabic form comes next, after the English is approved." aria-label="Language: English. Arabic comes next."><span class="on">English</span><span lang="ar">العربية</span></button>';
-  const head = `<span class="pnotch" aria-hidden="true"></span><div class="th"><img src="logo.png" alt="Survey Gesture" width="80" height="30">${lang}</div>`;
-  const prog = `<div class="tprog">${mid.map((_, k) => `<i class="${k < i ? "on" : ""}"></i>`).join("")}</div>`;
+    '<button type="button" class="tlang" data-toast="The Arabic form comes next, after the ' +
+    'English is approved." aria-label="Language: English. Arabic comes next.">' +
+    '<span class="on">English</span><span lang="ar">العربية</span></button>';
+  const head =
+    `<span class="pnotch" aria-hidden="true"></span><div class="th">` +
+    `<img src="logo.png" alt="Survey Gesture" width="80" height="30">${lang}</div>`;
+  const prog =
+    `<div class="tprog">` + mid.map((_, k) => `<i class="${k < i ? "on" : ""}"></i>`).join("") + `</div>`;
   const nav = (l, r) =>
-    `<div class="tnav"><button type="button" class="tbtn" data-pnav="${l === "Skip" ? "skip" : "-1"}">${l === "Back" ? ic("back", 14) : ""}${l}</button><button type="button" class="tbtn pri" data-pnav="1"${qblocked(s) ? " disabled" : ""}>${r}${ic("fwd", 14)}</button></div>`;
+    `<div class="tnav"><button type="button" class="tbtn" data-pnav="` +
+    (l === "Skip" ? "skip" : "-1") +
+    `">` +
+    (l === "Back" ? ic("back", 14) : "") +
+    `${l}</button><button type="button" class="tbtn pri" data-pnav="1"` +
+    (qblocked(s) ? " disabled" : "") +
+    `>${r}${ic("fwd", 14)}</button></div>`;
   const qrow = (q, sub) =>
-    `<div class="tqrow"><div><p class="teb">Step ${i} of ${mid.length}</p><p class="tq">${esc(q)}</p>${sub ? `<p class="tsub">${esc(sub)}</p>` : ""}</div></div>`;
+    `<div class="tqrow"><div><p class="teb">Step ${i} of ${mid.length}</p>` +
+    `<p class="tq">${esc(q)}</p>${sub ? `<p class="tsub">${esc(sub)}</p>` : ""}</div></div>`;
   let b;
   if (s.kind === "pick") {
     const picks = [QRF.pc && ["c", s.o[0], "alert", "r"], QRF.pf && ["f", s.o[1], "msg", ""]].filter(Boolean);
     b =
       head +
-      `<div class="tstart"><span class="tmark"><i></i></span><span class="pwhere" tabindex="0" data-tt="Where the code is" data-tip="Every QR code belongs to one location and division, so the form knows where it was scanned.">${ic("pin", 12)}Jeddah, Store 1</span><p class="tq">${esc(s.q)}</p><p class="tsub" style="margin:0">${esc(s.sub)}</p><div class="ppick">${picks.map((x) => `<button type="button" class="topt" data-ppick="${x[0]}"><span class="pic ${x[3]}">${ic(x[2], 20)}</span><span>${esc(x[1])}</span></button>`).join("")}</div></div>`;
+      `<div class="tstart"><span class="tmark"><i></i></span><span class="pwhere" ` +
+      `tabindex="0" data-tt="Where the code is" data-tip="Every QR code belongs to one ` +
+      `location and division, so the form knows where it was ` +
+      `scanned.">${ic("pin", 12)}Jeddah, Store 1</span><p class="tq">${esc(s.q)}</p>` +
+      `<p class="tsub" style="margin:0">${esc(s.sub)}</p><div class="ppick">` +
+      picks
+        .map(
+          (x) =>
+            `<button type="button" class="topt" data-ppick="${x[0]}">` +
+            `<span class="pic ${x[3]}">${ic(x[2], 20)}</span><span>${esc(x[1])}</span></button>`,
+        )
+        .join("") +
+      `</div></div>`;
   } else if (s.kind === "choice")
     b =
       head +
       prog +
       qrow(s.q) +
-      `<div class="topts">${s.o.map((x, k) => `<button type="button" class="topt${a[s.id] === k ? " on" : ""}" data-popt="${s.id}:${k}"><span>${esc(x)}</span><span class="tradio"></span></button>`).join("")}</div><div class="tfoot">${nav("Back", go)}</div>`;
+      `<div class="topts">` +
+      s.o
+        .map(
+          (x, k) =>
+            `<button type="button" class="topt` +
+            (a[s.id] === k ? " on" : "") +
+            `" data-popt="${s.id}:${k}"><span>${esc(x)}</span><span class="tradio"></span></button>`,
+        )
+        .join("") +
+      `</div><div class="tfoot">${nav("Back", go)}</div>`;
   else if (s.kind === "faces")
     b =
       head +
       prog +
       qrow(s.q) +
-      `<div class="tgrid">${s.o.map((x, k) => `<button type="button" class="topt card${a[s.id] === k ? " on" : ""}" data-popt="${s.id}:${k}">${face(FK[k] || "Okay", 46)}<span class="tl">${esc(x)}</span></button>`).join("")}</div><div class="tfoot">${nav("Back", go)}</div>`;
+      `<div class="tgrid">` +
+      s.o
+        .map(
+          (x, k) =>
+            `<button type="button" class="topt card` +
+            (a[s.id] === k ? " on" : "") +
+            `" data-popt="${s.id}:${k}">` +
+            face(FK[k] || "Okay", 46) +
+            `<span class="tl">${esc(x)}</span></button>`,
+        )
+        .join("") +
+      `</div><div class="tfoot">${nav("Back", go)}</div>`;
   else if (s.kind === "text")
     b =
       head +
       prog +
       qrow(s.q, s.sub) +
-      `<textarea class="tarea" id="pmsg" placeholder="Type here…" aria-label="Your message">${esc(QRF.msg)}</textarea><div class="tfoot">${nav("Back", go)}</div>`;
+      `<textarea class="tarea" id="pmsg" placeholder="Type here…" aria-label="Your ` +
+      `message">${esc(QRF.msg)}</textarea><div class="tfoot">${nav("Back", go)}</div>`;
   else if (s.kind === "who")
     b =
       head +
       prog +
       qrow(s.q, s.sub) +
-      `<input class="tinp" id="pname" placeholder="Your name" aria-label="Your name" value="${esc(QRF.name)}" autocomplete="off"><label class="pnum"><span>+966</span><input id="pnum" inputmode="numeric" placeholder="5X XXX XXXX" aria-label="Mobile number" value="${esc(QRF.num)}" autocomplete="off"></label><p class="tsub phint" id="phint" aria-live="polite">${qhint()}</p>${QRF.path === "f" ? `<button type="button" class="tcheck${QRF.consent ? " on" : ""}" data-pcon="1" role="checkbox" aria-checked="${QRF.consent}"><i>${ic("check", 12)}</i>I agree to receive offers on WhatsApp.</button>` : ""}<div class="tfoot">${nav(s.req ? "Back" : "Skip", go)}</div>`;
+      `<input class="tinp" id="pname" placeholder="Your name" aria-label="Your name" ` +
+      `value="${esc(QRF.name)}" autocomplete="off"><label class="pnum"><span>+966</span>` +
+      `<input id="pnum" inputmode="numeric" placeholder="5X XXX XXXX" aria-label="Mobile ` +
+      `number" value="${esc(QRF.num)}" autocomplete="off"></label>` +
+      `<p class="tsub phint" id="phint" aria-live="polite">${qhint()}</p>` +
+      (QRF.path === "f"
+        ? `<button type="button" class="tcheck${QRF.consent ? " on" : ""}" data-pcon="1" ` +
+          `role="checkbox" aria-checked="${QRF.consent}">` +
+          `<i>${ic("check", 12)}</i>I agree to receive offers on WhatsApp.</button>`
+        : "") +
+      `<div class="tfoot">${nav(s.req ? "Back" : "Skip", go)}</div>`;
   else {
     const c = QRF.path === "c",
       sub = c && QRF.num.length < 9 ? QNONUM : s.sub; // no number, no promise to call
     b =
       head +
-      `<div class="tstart">${c ? `<span class="pok">${ic("check", 44)}</span>` : face("Great", 104)}<p class="tq">${esc(s.q)}</p>${c ? `<div class="tticket">Your ticket number<b>${QTICKET}</b></div>` : ""}<p class="tsub" style="margin:0">${esc(sub)}</p><button type="button" class="tsec" data-pnav="restart">Done</button></div>`;
+      `<div class="tstart">` +
+      (c ? `<span class="pok">${ic("check", 44)}</span>` : face("Great", 104)) +
+      `<p class="tq">${esc(s.q)}</p>` +
+      (c ? `<div class="tticket">Your ticket number<b>${QTICKET}</b></div>` : "") +
+      `<p class="tsub" style="margin:0">${esc(sub)}</p>` +
+      `<button type="button" class="tsec" data-pnav="restart">Done</button></div>`;
   }
   $("#qphone").innerHTML = b;
 }
@@ -375,7 +516,13 @@ function renderQSide() {
   else if (sent && qpath().some((x) => x.kind === "who"))
     saved.push(c ? "No number: no call back" : "No number: no offer can be sent");
   $("#qside").innerHTML =
-    `<div><p class="eyebrow">What the system does here</p><p style="margin-top:4px">${s.x}</p></div><div class="hr"></div><div><p class="eyebrow">Saved from this test</p><div class="saved" style="margin-top:8px">${saved.length ? saved.map((x) => `<span class="chip">${esc(x)}</span>`).join("") : '<span class="mu sm">Answer on the phone and each answer appears here.</span>'}</div></div>`;
+    `<div><p class="eyebrow">What the system does here</p>` +
+    `<p style="margin-top:4px">${s.x}</p></div><div class="hr"></div><div>` +
+    `<p class="eyebrow">Saved from this test</p><div class="saved" style="margin-top:8px">` +
+    (saved.length
+      ? saved.map((x) => `<span class="chip">${esc(x)}</span>`).join("")
+      : '<span class="mu sm">Answer on the phone and each answer appears here.</span>') +
+    `</div></div>`;
 }
 function qshow() {
   renderQList();
@@ -396,7 +543,10 @@ function renderQR() {
     return;
   }
   const x = QSTUB[QRF.tab];
-  stub.innerHTML = `<span class="kic">${ic(x[0], 26)}</span><h2 class="q">${x[1]}</h2><p class="mu" style="max-width:460px">${x[2]}</p><button class="btn" type="button" data-qtab="form">Back to the form</button>`;
+  stub.innerHTML =
+    `<span class="kic">${ic(x[0], 26)}</span><h2 class="q">${x[1]}</h2>` +
+    `<p class="mu" style="max-width:460px">${x[2]}</p>` +
+    `<button class="btn" type="button" data-qtab="form">Back to the form</button>`;
 }
 function qfollow() {
   if (innerWidth < 720) return;
@@ -433,7 +583,8 @@ function qrestart() {
 }
 document.addEventListener("click", (e) => {
   const t = e.target.closest(
-    "[data-qtab],[data-qsel],[data-qsw],[data-qpath],[data-qmv],[data-qadd],[data-qdel],[data-qtype],[data-qans],[data-qreq],[data-ppick],[data-popt],[data-pnav],[data-pcon]",
+    "[data-qtab],[data-qsel],[data-qsw],[data-qpath],[data-qmv],[data-qadd],[data-qdel]," +
+      "[data-qtype],[data-qans],[data-qreq],[data-ppick],[data-popt],[data-pnav],[data-pcon]",
   );
   if (!t) return;
   const d = t.dataset;

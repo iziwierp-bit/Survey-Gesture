@@ -13,7 +13,9 @@ const PAGES = [
     id: "qr",
     t: "QR",
     i: "qr",
-    s: "Make a QR code with your own questions. A customer scans it and sends a complaint or feedback with their details and mobile number. Every form they send shows here.",
+    s:
+      "Make a QR code with your own questions. A customer scans it and sends a complaint or " +
+      "feedback with their details and mobile number. Every form they send shows here.",
   },
   { id: "wheel", t: "Wheel of Fortune", i: "wheel" },
   { id: "kiosk", t: "Kiosks", i: "kiosk" },
@@ -27,7 +29,8 @@ const PAGES = [
   { id: "portal-settings", t: "Settings", i: "sliders", s: "Your organization, users and languages." },
   { id: "support", t: "Support tickets", i: "buoy", s: "Ask for help and follow your requests." },
 ];
-// The menu, top to bottom: what customers told you, how you ask them, where it runs. Settings and support sit at the bottom.
+// The menu, top to bottom: what customers told you, how you ask them, where it runs. Settings and
+// support sit at the bottom.
 const PG = (id) => PAGES.find((p) => p.id === id),
   NAV = [
     ["Results", ["dashboard", "customers"]],

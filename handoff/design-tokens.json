@@ -215,12 +215,5 @@
     "reducedMotion": "Every animation is switched off or shortened under prefers-reduced-motion: reduce",
     "wheelSpinMs": "9000 (WSPIN in js/06-wheel.js)"
   },
-  "checkedAtPx": [
-    "1440x720",
-    "1280x720",
-    "1024x720",
-    "800x700",
-    "390x844",
-    "320x640"
-  ]
+  "checkedAtPx": ["1440x720", "1280x720", "1024x720", "800x700", "390x844", "320x640"]
 }

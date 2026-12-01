@@ -30,11 +30,11 @@ One card for each tablet: location, division, status, machine code, how customer
 
 ## Data they need
 
-| Page | Data |
-|---|---|
-| Locations | Each location with its results for the period, its kiosks and how many are online |
-| Divisions | Each division with its location, its kiosks, and surveys finished this month |
-| Kiosks | Each kiosk with location, division, status, machine code, answer mode, surveys finished, last seen |
+| Page      | Data                                                                                               |
+| --------- | -------------------------------------------------------------------------------------------------- |
+| Locations | Each location with its results for the period, its kiosks and how many are online                  |
+| Divisions | Each division with its location, its kiosks, and surveys finished this month                       |
+| Kiosks    | Each kiosk with location, division, status, machine code, answer mode, surveys finished, last seen |
 
 ## Rules for the real build
 

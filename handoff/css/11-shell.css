@@ -9,8 +9,9 @@
 body {
   background: #e8edfb;
 }
-/* Coloured light in the four corners and a warm glow behind the middle. Text that sits straight on the page (the
-   page headers) is at the top of the main column, so the strong colour stays in the corners, away from it. */
+/* Coloured light in the four corners and a warm glow behind the middle. Text that sits straight
+   on the page (the page headers) is at the top of the main column, so the strong colour stays in
+   the corners, away from it. */
 body::before {
   content: "";
   position: fixed;
@@ -170,7 +171,8 @@ th,
   letter-spacing: 0;
   text-transform: none;
 }
-/* sticky frosted toolbar: the glass sits on a layer of its own, so the menus that open from it can frost the page too */
+/* sticky frosted toolbar: the glass sits on a layer of its own, so the menus that open from it
+   can frost the page too */
 .tbar {
   position: sticky;
   top: 12px;
@@ -264,7 +266,8 @@ kbd {
   width: 32px;
   height: 32px;
 }
-/* ten items: tighter rows on laptops so the whole menu shows without scrolling (checked at 720 and 660 px high) */
+/* ten items: tighter rows on laptops so the whole menu shows without scrolling (checked at 720
+   and 660 px high) */
 @media (min-width: 901px) {
   .side {
     padding: 12px 14px;
@@ -505,10 +508,11 @@ kbd {
   margin-left: auto;
   padding-left: 12px;
 }
-/* main buttons: the words turn into the win, the icon moves in a loop.
-   A button must keep its place while the mouse rests on it, or it slips away from the pointer and flickers.
-   So the export button (.stay) grows to the left over the fading "Compared with" note and takes no extra room,
-   and the publish button stands alone in its row. test_hover.js checks this at every width. */
+/* main buttons: the words turn into the win, the icon moves in a loop. A button must keep its
+   place while the mouse rests on it, or it slips away from the pointer and flickers. So the
+   export button (.stay) grows to the left over the fading "Compared with" note and takes no
+   extra room, and the publish button stands alone in its row. test_hover.js checks this at every
+   width. */
 .wic {
   flex: none;
   display: inline-flex;

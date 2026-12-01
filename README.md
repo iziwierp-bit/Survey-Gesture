@@ -161,13 +161,14 @@ design and behaviour, not as code to deploy.
 
 ## The hand-off version
 
-`handoff/` holds the same prototype split into separate style and script files, formatted for reading. It also
-has `design-tokens.json` (colours, glass values, fonts, corner sizes, breakpoints), a data model, and a guide
-for each page that lists the data it needs and what each action must do. The design is unchanged: it was
-compared with `index.html` on every page at three window sizes.
+`handoff/` holds the same prototype as clean code: separate style and script files, formatted, with no long
+lines. Open `handoff/index.html` and it runs. It also has `design-tokens.json` (colours, glass values, fonts,
+corner sizes, breakpoints), a data model, a guide for each page that lists the data it needs and what each
+action must do, and its own README that says how to run it, how to use it and how it was checked. The design
+is unchanged: it was compared with `index.html` on every page.
 
-`index.html` in the root stays the single-file version for a quick look. When the design changes, it changes
-there first, and `handoff/` is made again from it.
+`index.html` in the root stays the single-file version for a quick look. From now on the design changes in
+`handoff/` first, and the single file is built from it.
 
 ## What comes next
 
