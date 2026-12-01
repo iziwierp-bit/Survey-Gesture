@@ -1,0 +1,176 @@
+/* QR form: the same layout and parts as the survey flow (.flow, .frow, .sw, .topt ...), with a phone instead of the tablet */
+#qsteps {
+  grid-area: steps;
+}
+#qstub {
+  grid-column: 1/-1;
+}
+.qtabs {
+  margin-top: 14px;
+}
+/* a control the page will not let you use right now: dimmed, and its tooltip says why */
+.sw[disabled],
+.sw[aria-disabled="true"],
+.ghost[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.frow.away .fname {
+  opacity: 0.5;
+}
+.tab.ph {
+  border-radius: 40px;
+  padding-top: 34px;
+}
+.pnotch {
+  position: absolute !important;
+  left: 50%;
+  top: 10px;
+  width: 76px;
+  height: 16px;
+  margin-left: -38px;
+  border-radius: 999px;
+  background: var(--dark);
+}
+.pwhere {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--ink);
+  font:
+    800 10.5px/1 Manrope,
+    sans-serif;
+}
+.ppick {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-self: stretch;
+  margin-top: 6px;
+}
+.ppick .topt {
+  min-height: 66px;
+  text-align: left;
+}
+.pic {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--ink);
+}
+.pic.r {
+  background: var(--negb);
+  color: var(--neg);
+}
+.tinp {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  font:
+    700 14px/1 Manrope,
+    sans-serif;
+  color: var(--tx);
+}
+.tinp:focus,
+.ph .tarea:focus {
+  outline: 2px solid var(--p);
+  outline-offset: 0;
+}
+.pnum {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 10px;
+  padding: 0 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font:
+    800 15px/1 Manrope,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.pnum:focus-within {
+  outline: 2px solid var(--p);
+}
+.pnum input {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding-left: 10px;
+  border: 0;
+  border-left: 2px solid var(--p);
+  outline: 0;
+  background: none;
+  font: inherit;
+  color: var(--tx);
+}
+.pok {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--posb);
+  color: var(--pos);
+}
+.tticket {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 22px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  font:
+    700 11px/1.3 Manrope,
+    sans-serif;
+  color: var(--mu);
+}
+.tticket b {
+  font:
+    800 22px/1.2 Manrope,
+    sans-serif;
+  color: var(--tx);
+}
+.qadd {
+  align-self: flex-start;
+  margin: 0;
+}
+.mini[disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+.mini {
+  font:
+    800 16px/1 Manrope,
+    sans-serif;
+}
+.ph .topt {
+  padding-left: 16px;
+}
+.ph .ppick .topt {
+  padding-left: 10px;
+}
+/* the line under the number field: empty until a number is half typed */
+.phint {
+  min-height: 16px;
+  margin: 6px 2px 0;
+  color: var(--ink);
+}

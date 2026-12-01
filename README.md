@@ -24,6 +24,7 @@ It was checked in Chrome at these window sizes: 1440 x 720, 1280 x 720, 1024 x 7
 | `index.html` | The whole prototype: markup, styles, script and sample data in one file |
 | `logo.png` | Survey Gesture logo, used in the side menu and on the tablet |
 | `mark.png` | The hand mark alone, used on the tablet preview |
+| `handoff/` | The same prototype split into readable files for developers, with the design values as JSON and a guide for each page. Start with `handoff/README.md` |
 
 ## Pages
 
@@ -154,11 +155,20 @@ design and behaviour, not as code to deploy.
 - Arabic with right-to-left layout
 - Tests in the team's own stack, a security review, and checks in Safari, Firefox and Edge
 
+## The hand-off version
+
+`handoff/` holds the same prototype split into separate style and script files, formatted for reading. It also
+has `design-tokens.json` (colours, glass values, fonts, corner sizes, breakpoints), a data model, and a guide
+for each page that lists the data it needs and what each action must do. The design is unchanged: it was
+compared with `index.html` on every page at three window sizes.
+
+`index.html` in the root stays the single-file version for a quick look. When the design changes, it changes
+there first, and `handoff/` is made again from it.
+
 ## What comes next
 
-The design is still being reviewed. When it is approved, this repository gets the hand-off version: readable
-code split into files, the design values as a JSON file, and a short guide for each page that lists the data it
-needs.
+Six parts are still placeholders: Settings, Support tickets, the QR Inbox and QR codes tabs, and the Wheel's
+People and Winners tabs. Arabic comes after the English design is approved.
 
 ## Ownership
 

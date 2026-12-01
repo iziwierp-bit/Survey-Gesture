@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Survey Gesture: live dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Aref+Ruqaa:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/01-tokens.css" />
+    <link rel="stylesheet" href="css/02-base.css" />
+    <link rel="stylesheet" href="css/03-menu.css" />
+    <link rel="stylesheet" href="css/04-page.css" />
+    <link rel="stylesheet" href="css/05-dashboard.css" />
+    <link rel="stylesheet" href="css/06-survey-flow.css" />
+    <link rel="stylesheet" href="css/07-qr-form.css" />
+    <link rel="stylesheet" href="css/08-wheel.css" />
+    <link rel="stylesheet" href="css/09-stores.css" />
+    <link rel="stylesheet" href="css/10-customers.css" />
+    <link rel="stylesheet" href="css/11-shell.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="side" id="side">
+        <div class="brand">
+          <img src="logo.png" alt="Survey Gesture" width="148" height="55" /><button
+            class="menubtn kmini"
+            type="button"
+            data-kopen
+            aria-label="Search and quick actions"
+            data-ic="search"
+            data-s="20"
+          ></button
+          ><button
+            class="menubtn"
+            id="menubtn"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+          ></button>
+        </div>
+        <button
+          class="kbtn"
+          type="button"
+          data-kopen
+          aria-haspopup="dialog"
+          aria-keyshortcuts="Meta+K Control+K"
+          data-tt="Quick actions"
+          data-tip="Find a page, a location or a tablet step, or start something like an export. It works from every page."
+        >
+          <span data-ic="search" data-s="18" style="display: inline-flex"></span
+          ><span class="grow">Search</span><kbd class="khint">⌘K</kbd>
+        </button>
+        <nav id="nav" aria-label="Main menu"></nav>
+        <div class="sfoot">
+          <nav id="navFoot" aria-label="Settings and help"></nav>
+          <div class="acct">
+            <span class="ava">SC</span
+            ><span class="grow"
+              ><span class="b sm">Sample Company</span><br /><span class="mu sm"
+                >Organization admin</span
+              ></span
+            >
+          </div>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="wrap">
+          <section class="page" id="p-dashboard">
+            <header class="top">
+              <div>
+                <p class="mu sm">Tuesday, 24 November 2026</p>
+                <h1 id="greet">Good evening, Sample Company</h1>
+                <p class="sum" id="sum"></p>
+              </div>
+              <div class="acts">
+                <div class="lang" role="group" aria-label="Language">
+                  <button type="button" aria-pressed="true">English</button
+                  ><button type="button" aria-pressed="false" id="ar" lang="ar">العربية</button>
+                </div>
+                <div class="pop">
+                  <button
+                    class="ibtn"
+                    id="bell"
+                    type="button"
+                    aria-label="Notifications"
+                    aria-expanded="false"
+                  ></button>
+                  <div class="menu right" id="bellMenu" hidden></div>
+                </div>
+              </div>
+            </header>
+            <div class="filters tbar">
+              <div class="pop">
+                <button class="pill" id="winBtn" type="button" aria-expanded="false"></button>
+                <div class="menu" id="winMenu" hidden></div>
+              </div>
+              <div class="pop">
+                <button class="pill" id="locBtn" type="button" aria-expanded="false"></button>
+                <div class="menu" id="locMenu" hidden></div>
+              </div>
+              <button class="ghost" id="clear" type="button" hidden>Show all locations</button>
+              <span
+                class="chip warn"
+                tabindex="0"
+                data-tt="Sample data"
+                data-tip="Every number here is an example, so you can try the dashboard. Your real data will replace it."
+                >Sample data</span
+              >
+              <div class="tend">
+                <button
+                  class="btn win dl stay"
+                  id="export"
+                  type="button"
+                  data-w0="Export"
+                  data-w1="Get the full report"
+                  data-wi="download"
+                ></button
+                ><span class="mu sm" id="cmp"></span>
+              </div>
+            </div>
+
+            <section class="card">
+              <div class="ch chw">
+                <h2 class="q">What needs my attention?</h2>
+                <div class="chr">
+                  <span id="attnN"></span
+                  ><button class="ghost" id="attnMore" type="button" aria-controls="attn" hidden></button
+                  ><span data-info="attn"></span>
+                </div>
+              </div>
+              <div class="attng" id="attn"></div>
+            </section>
+
+            <section class="card">
+              <div class="ch">
+                <div>
+                  <button
+                    type="button"
+                    class="eyebrow elink"
+                    data-act="step:welcome"
+                    data-tt="Tablet step"
+                    data-tip="This part counts the answers to this step. Click to open the step in Survey flow."
+                  >
+                    The tablet survey<svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M9.5 6l6 6-6 6" />
+                    </svg>
+                  </button>
+                  <h2 class="q">How far do customers get?</h2>
+                </div>
+                <span data-info="journey"></span>
+              </div>
+              <div class="jr" id="journey"></div>
+              <div
+                class="jband"
+                id="jband"
+                data-tt="How far customers get"
+                data-tip="The coloured band is the customers still in the survey. It gets lower each time some of them leave."
+              ></div>
+            </section>
+
+            <section class="card">
+              <div class="ch">
+                <div>
+                  <button
+                    type="button"
+                    class="eyebrow elink"
+                    data-act="step:reason"
+                    data-tt="Tablet step"
+                    data-tip="This part counts the answers to this step. Click to open the step in Survey flow."
+                  >
+                    Reason for not buying<svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M9.5 6l6 6-6 6" />
+                    </svg>
+                  </button>
+                  <h2 class="q">Why did they not buy?</h2>
+                </div>
+                <span data-info="reason"></span>
+              </div>
+              <div class="duog">
+                <div class="rz" id="reasons"></div>
+                <div class="folp" id="fol" aria-live="polite"></div>
+              </div>
+            </section>
+
+            <h2 class="sec">More from the survey <span>in the order customers answer</span></h2>
+            <div class="accs">
+              <section class="card acc" id="acc-who" data-acc="who">
+                <h3>
+                  <button
+                    type="button"
+                    class="acch"
+                    id="acch-who"
+                    aria-expanded="false"
+                    aria-controls="accb-who"
+                  >
+                    <span class="kic" data-ic="users"></span
+                    ><span class="at"
+                      ><span class="ah">Who are they?</span><span class="as mu sm" id="as-who"></span></span
+                    ><span class="chv" data-ic="chev"></span>
+                  </button>
+                </h3>
+                <div class="accb" id="accb-who" role="region" aria-labelledby="acch-who">
+                  <div>
+                    <div class="accin">
+                      <div class="acctop">
+                        <button
+                          type="button"
+                          class="eyebrow elink"
+                          data-act="step:visit"
+                          data-tt="Tablet step"
+                          data-tip="This part counts the answers to this step. Click to open the step in Survey flow."
+                        >
+                          Visit type, gender and age<svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M9.5 6l6 6-6 6" />
+                          </svg></button
+                        ><span data-info="who"></span>
+                      </div>
+                      <div id="who" class="trio"></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="card acc" id="acc-number" data-acc="number">
+                <h3>
+                  <button
+                    type="button"
+                    class="acch"
+                    id="acch-number"
+                    aria-expanded="false"
+                    aria-controls="accb-number"
+                  >
+                    <span class="kic" data-ic="phone"></span
+                    ><span class="at"
+                      ><span class="ah">Who left a number?</span
+                      ><span class="as mu sm" id="as-number"></span></span
+                    ><span class="chv" data-ic="chev"></span>
+                  </button>
+                </h3>
+                <div class="accb" id="accb-number" role="region" aria-labelledby="acch-number">
+                  <div>
+                    <div class="accin">
+                      <div class="acctop">
+                        <button
+                          type="button"
+                          class="eyebrow elink"
+                          data-act="step:mobile"
+                          data-tt="Tablet step"
+                          data-tip="This part counts the answers to this step. Click to open the step in Survey flow."
+                        >
+                          Mobile number<svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M9.5 6l6 6-6 6" />
+                          </svg></button
+                        ><span data-info="number"></span>
+                      </div>
+                      <div id="number" class="split"></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="card acc" id="acc-rate" data-acc="rate">
+                <h3>
+                  <button
+                    type="button"
+                    class="acch"
+                    id="acch-rate"
+                    aria-expanded="false"
+                    aria-controls="accb-rate"
+                  >
+                    <span class="kic" data-ic="smile"></span
+                    ><span class="at"
+                      ><span class="ah">How was the visit?</span
+                      ><span class="as mu sm" id="as-rate"></span></span
+                    ><span class="chv" data-ic="chev"></span>
+                  </button>
+                </h3>
+                <div class="accb" id="accb-rate" role="region" aria-labelledby="acch-rate">
+                  <div>
+                    <div class="accin">
+                      <div class="acctop">
+                        <button
+                          type="button"
+                          class="eyebrow elink"
+                          data-act="step:emoji"
+                          data-tt="Tablet step"
+                          data-tip="This part counts the answers to this step. Click to open the step in Survey flow."
+                        >
+                          Emoji question<svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M9.5 6l6 6-6 6" />
+                          </svg></button
+                        ><span data-info="dial"></span>
+                      </div>
+                      <div class="row r-a">
+                        <div class="pan" style="justify-content: space-between">
+                          <div class="dial">
+                            <svg
+                              width="220"
+                              height="220"
+                              viewBox="0 0 220 220"
+                              fill="none"
+                              aria-hidden="true"
+                            >
+                              <defs>
+                                <linearGradient
+                                  id="dg"
+                                  gradientUnits="userSpaceOnUse"
+                                  x1="30"
+                                  y1="190"
+                                  x2="200"
+                                  y2="40"
+                                >
+                                  <stop offset="0" stop-color="#1F68FC" />
+                                  <stop offset="1" stop-color="#8B5CF6" />
+                                </linearGradient>
+                              </defs>
+                              <path
+                                d="M44.95 175.05A92 92 0 1 1 175.05 175.05"
+                                stroke="rgba(2,63,186,.08)"
+                                stroke-width="18"
+                                stroke-linecap="round"
+                              />
+                              <path
+                                id="arc"
+                                d="M44.95 175.05A92 92 0 1 1 175.05 175.05"
+                                stroke="url(#dg)"
+                                stroke-width="18"
+                                stroke-linecap="round"
+                                pathLength="100"
+                                stroke-dasharray="0 100"
+                              />
+                            </svg>
+                            <div class="dialc">
+                              <div class="big" id="dialN">0%</div>
+                              <div class="mu sm">Great or Good</div>
+                            </div>
+                            <span class="chip" id="dialD"></span>
+                          </div>
+                          <p class="mu sm center" id="dialS"></p>
+                          <div class="faces" id="faces"></div>
+                        </div>
+                        <div class="pan">
+                          <div class="ch">
+                            <h4 class="b" style="margin: 0; font-size: 15px">Is it getting better?</h4>
+                            <div class="chr">
+                              <div class="legend">
+                                <span><i></i>This period</span
+                                ><span class="mu"><i class="d"></i>Period before</span>
+                              </div>
+                              <span data-info="trend"></span>
+                            </div>
+                          </div>
+                          <div
+                            class="chart"
+                            id="chart"
+                            role="img"
+                            aria-label="Line chart of the share of Great and Good answers per day"
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="card acc" id="acc-product" data-acc="product">
+                <h3>
+                  <button
+                    type="button"
+                    class="acch"
+                    id="acch-product"
+                    aria-expanded="false"
+                    aria-controls="accb-product"
+                  >
+                    <span class="kic" data-ic="bottle"></span
+                    ><span class="at"
+                      ><span class="ah">How do they like what they bought?</span
+                      ><span class="as mu sm" id="as-product"></span></span
+                    ><span class="chv" data-ic="chev"></span>
+                  </button>
+                </h3>
+                <div class="accb" id="accb-product" role="region" aria-labelledby="acch-product">
+                  <div>
+                    <div class="accin">
+                      <div class="acctop">
+                        <button
+                          type="button"
+                          class="eyebrow elink"
+                          data-act="step:product"
+                          data-tt="Tablet step"
+                          data-tip="This part counts the answers to this step. Click to open the step in Survey flow."
+                        >
+                          Product question<svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M9.5 6l6 6-6 6" />
+                          </svg>
+                        </button>
+                        <div class="chr">
+                          <span
+                            class="chip warn"
+                            tabindex="0"
+                            data-tt="Sample products"
+                            data-tip="These product names are examples. Your own products will show here."
+                            >Sample products</span
+                          ><span data-info="product"></span>
+                        </div>
+                      </div>
+                      <div id="products" style="display: flex; flex-direction: column; gap: 14px"></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="card acc" id="acc-fb" data-acc="fb">
+                <h3>
+                  <button
+                    type="button"
+                    class="acch"
+                    id="acch-fb"
+                    aria-expanded="false"
+                    aria-controls="accb-fb"
+                  >
+                    <span class="kic" data-ic="msg"></span
+                    ><span class="at"
+                      ><span class="ah">What did they write?</span
+                      ><span class="as mu sm" id="as-fb"></span></span
+                    ><span class="chv" data-ic="chev"></span>
+                  </button>
+                </h3>
+                <div class="accb" id="accb-fb" role="region" aria-labelledby="acch-fb">
+                  <div>
+                    <div class="accin">
+                      <div class="acctop">
+                        <button
+                          type="button"
+                          class="eyebrow elink"
+                          data-act="step:comment"
+                          data-tt="Tablet step"
+                          data-tip="This part counts the answers to this step. Click to open the step in Survey flow."
+                        >
+                          Written comment<svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M9.5 6l6 6-6 6" />
+                          </svg></button
+                        ><span data-info="fb"></span>
+                      </div>
+                      <div id="fb"></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="card acc" id="acc-loc" data-acc="loc">
+                <h3>
+                  <button
+                    type="button"
+                    class="acch"
+                    id="acch-loc"
+                    aria-expanded="false"
+                    aria-controls="accb-loc"
+                  >
+                    <span class="kic" data-ic="pin"></span
+                    ><span class="at"
+                      ><span class="ah">Which location is doing best?</span
+                      ><span class="as mu sm" id="as-loc"></span></span
+                    ><span class="chv" data-ic="chev"></span>
+                  </button>
+                </h3>
+                <div class="accb" id="accb-loc" role="region" aria-labelledby="acch-loc">
+                  <div>
+                    <div class="accin">
+                      <div class="acctop">
+                        <span class="eyebrow">Locations, ranked by visit rating</span
+                        ><span data-info="locs"></span>
+                      </div>
+                      <div class="tw">
+                        <table>
+                          <thead>
+                            <tr>
+                              <th>Location</th>
+                              <th>Finished</th>
+                              <th>Visit rating</th>
+                              <th>Change</th>
+                              <th>Top reason</th>
+                              <th></th>
+                            </tr>
+                          </thead>
+                          <tbody id="locRows"></tbody>
+                        </table>
+                      </div>
+                      <div class="foot">
+                        <div class="keys">
+                          <span><i class="g1"></i>Great</span><span><i class="g2"></i>Good</span
+                          ><span><i class="g3"></i>Okay</span><span><i class="g4"></i>Bad</span>
+                        </div>
+                        <button class="ghost" type="button" data-go="locations">All locations</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="page" id="p-locations" hidden>
+            <header class="top">
+              <div>
+                <h1>Locations</h1>
+                <p class="sum">Your branches in one list. Click one to open its dashboard.</p>
+              </div>
+              <button class="btn" type="button" data-sopen="loc">Add location</button>
+            </header>
+            <div id="sform-loc"></div>
+            <section class="card">
+              <div class="tw">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Location</th>
+                      <th>Finished</th>
+                      <th>Visit rating</th>
+                      <th>Change</th>
+                      <th>Top reason</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="locRows2"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <section class="page" id="p-survey-flow" hidden>
+            <div class="flow">
+              <header class="fhead">
+                <div class="ftitle">
+                  <h1>Survey flow</h1>
+                  <span
+                    class="chip warn"
+                    tabindex="0"
+                    data-tt="Sample survey"
+                    data-tip="The steps and wording follow your tablet design. Changes you make here stay in this preview only."
+                    >Sample survey</span
+                  >
+                </div>
+                <p class="sum">
+                  What the customer sees on the tablet, step by step. Open a step to change it.
+                </p>
+              </header>
+              <div class="facts">
+                <button
+                  class="btn win"
+                  type="button"
+                  data-toast="Sending changes to the tablets is not connected in this preview."
+                  data-w0="Publish changes"
+                  data-w1="Go live on {n} tablets"
+                  data-wi="send"
+                ></button>
+              </div>
+              <section class="card" id="fsteps" style="gap: 10px"></section>
+              <div class="ftabcol">
+                <div class="fctl">
+                  <div class="seg fmode" role="group" aria-label="How customers answer"></div>
+                  <button class="ghost" type="button" data-tnav="restart" style="margin: 0">
+                    Start again
+                  </button>
+                </div>
+                <div class="tabwrap"><div class="tab" id="tablet"></div></div>
+              </div>
+              <section class="card finfo">
+                <div class="fwide">
+                  <div>
+                    <p class="eyebrow">Tablet preview</p>
+                    <h2 class="q">Try it like a customer</h2>
+                    <p class="mu sm" style="margin-top: 4px">
+                      Tap an answer on the tablet. The step list follows you.
+                    </p>
+                  </div>
+                  <div class="fby">
+                    <span>Customers answer by</span>
+                    <div class="seg fmode" role="group" aria-label="How customers answer"></div>
+                  </div>
+                  <button
+                    class="ghost"
+                    type="button"
+                    data-tnav="restart"
+                    style="margin: 0; align-self: flex-start; min-height: 32px"
+                  >
+                    Start again
+                  </button>
+                  <div class="hr"></div>
+                </div>
+                <div id="fside" style="display: flex; flex-direction: column; gap: 14px"></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="page" id="p-qr" hidden>
+            <div class="flow" id="qflow">
+              <header class="fhead">
+                <div class="ftitle">
+                  <h1>QR</h1>
+                  <span
+                    class="chip warn"
+                    tabindex="0"
+                    data-tt="Sample form"
+                    data-tip="The steps and wording are examples. Changes you make here stay in this preview only."
+                    >Sample form</span
+                  >
+                </div>
+                <p class="sum">
+                  The form a customer opens on their own phone after scanning your QR code. Open a step to
+                  change it.
+                </p>
+                <div class="seg qtabs" role="group" aria-label="Parts of the QR page">
+                  <button type="button" data-qtab="form" aria-pressed="true">Form</button
+                  ><button type="button" data-qtab="inbox" aria-pressed="false">Inbox</button
+                  ><button type="button" data-qtab="codes" aria-pressed="false">QR codes</button>
+                </div>
+              </header>
+              <div class="facts">
+                <button
+                  class="btn win"
+                  type="button"
+                  data-toast="Sending the form to your QR codes is not connected in this preview."
+                  data-w0="Publish changes"
+                  data-w1="Go live on your QR codes"
+                  data-wi="send"
+                ></button>
+              </div>
+              <section class="card" id="qsteps" style="gap: 10px"></section>
+              <div class="ftabcol">
+                <div class="fctl">
+                  <span class="b sm" style="color: var(--mu)">Customer's phone</span
+                  ><button class="ghost" type="button" data-pnav="restart" style="margin: 0">
+                    Start again
+                  </button>
+                </div>
+                <div class="tabwrap"><div class="tab ph" id="qphone"></div></div>
+              </div>
+              <section class="card finfo">
+                <div class="fwide">
+                  <div>
+                    <p class="eyebrow">Phone preview</p>
+                    <h2 class="q">Try it like a customer</h2>
+                    <p class="mu sm" style="margin-top: 4px">
+                      Tap an answer on the phone. The step list follows you.
+                    </p>
+                  </div>
+                  <button
+                    class="ghost"
+                    type="button"
+                    data-pnav="restart"
+                    style="margin: 0; align-self: flex-start; min-height: 32px"
+                  >
+                    Start again
+                  </button>
+                  <div class="hr"></div>
+                </div>
+                <div id="qside" style="display: flex; flex-direction: column; gap: 14px"></div>
+              </section>
+              <section class="card empty" id="qstub" hidden></section>
+            </div>
+          </section>
+
+          <section class="page" id="p-wheel" hidden>
+            <div class="flow" id="wflow">
+              <header class="fhead">
+                <div class="ftitle">
+                  <h1>Wheel of Fortune</h1>
+                  <span
+                    class="chip warn"
+                    tabindex="0"
+                    data-tt="Sample draw"
+                    data-tip="The people, prizes and winners are examples. Changes you make here stay in this preview only."
+                    >Sample draw</span
+                  >
+                </div>
+                <p class="sum">
+                  A lucky draw among your customers. The system picks every winner. Open a step to change it.
+                </p>
+                <div class="seg qtabs" role="group" aria-label="Parts of the Wheel of Fortune page">
+                  <button type="button" data-wtab="draw" aria-pressed="true">Draw</button
+                  ><button type="button" data-wtab="people" aria-pressed="false">People</button
+                  ><button type="button" data-wtab="winners" aria-pressed="false">Winners</button>
+                </div>
+              </header>
+              <div class="facts">
+                <button
+                  class="btn win"
+                  type="button"
+                  data-toast="Sending the draw to the store screens is not connected in this preview."
+                  data-w0="Publish changes"
+                  data-w1="Go live on your store screens"
+                  data-wi="send"
+                ></button>
+              </div>
+              <section class="card" id="wsteps" style="gap: 10px"></section>
+              <div class="ftabcol">
+                <div class="fctl">
+                  <span class="b sm" style="color: var(--mu)">Store screen</span
+                  ><button class="ghost" type="button" data-wnav="restart" style="margin: 0">
+                    Start again
+                  </button>
+                </div>
+                <div class="tabwrap"><div class="tab" id="wtab"></div></div>
+              </div>
+              <section class="card finfo">
+                <div class="fwide">
+                  <div>
+                    <p class="eyebrow">Store screen preview</p>
+                    <h2 class="q">Try it like a customer</h2>
+                    <p class="mu sm" style="margin-top: 4px">
+                      Start the wheel on the tablet. A click here stands for the tap.
+                    </p>
+                  </div>
+                  <button
+                    class="ghost"
+                    type="button"
+                    data-wnav="restart"
+                    style="margin: 0; align-self: flex-start; min-height: 32px"
+                  >
+                    Start again
+                  </button>
+                  <div class="hr"></div>
+                </div>
+                <div id="wside" style="display: flex; flex-direction: column; gap: 14px"></div>
+              </section>
+              <section class="card empty" id="wstub" hidden></section>
+            </div>
+          </section>
+
+          <section class="page" id="p-divisions" hidden>
+            <header class="top">
+              <div>
+                <h1>Divisions</h1>
+                <p class="sum">
+                  A division is a part of a location: a store, a floor or a department. Each kiosk sits in one
+                  division.
+                </p>
+              </div>
+              <div class="acts">
+                <span
+                  class="chip warn"
+                  tabindex="0"
+                  data-tt="Sample data"
+                  data-tip="The divisions and numbers are examples. What you add here stays in this preview only."
+                  >Sample data</span
+                ><button class="btn" type="button" data-sopen="div">Add division</button>
+              </div>
+            </header>
+            <div id="sform-div"></div>
+            <section class="card">
+              <div class="tw">
+                <table class="stbl">
+                  <thead>
+                    <tr>
+                      <th>Division</th>
+                      <th>Kiosks</th>
+                      <th>Finished this month</th>
+                      <th></th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="divRows"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <section class="page" id="p-kiosk" hidden>
+            <header class="top">
+              <div>
+                <h1>Kiosks</h1>
+                <p class="sum" id="devSum"></p>
+              </div>
+              <div class="acts">
+                <span
+                  class="chip warn"
+                  tabindex="0"
+                  data-tt="Sample codes"
+                  data-tip="These machine codes and passwords are examples."
+                  >Sample codes</span
+                ><button class="btn" type="button" data-sopen="kiosk">Add kiosk</button>
+              </div>
+            </header>
+            <div id="sform-kiosk"></div>
+            <div class="devs" id="devs"></div>
+          </section>
+
+          <section class="page" id="p-customers" hidden>
+            <header class="top">
+              <div>
+                <h1>Customers</h1>
+                <p class="sum" id="custSum"></p>
+              </div>
+              <div class="acts">
+                <span
+                  class="chip warn"
+                  tabindex="0"
+                  data-tt="Sample data"
+                  data-tip="The customers and numbers are examples. Mobile numbers are hidden."
+                  >Sample data</span
+                >
+              </div>
+            </header>
+            <section class="card" style="gap: 14px">
+              <div>
+                <h2 class="q">Where do your customers come from?</h2>
+                <p class="mu sm" style="margin-top: 4px">
+                  Four ways to bring customers in. They all end in one list, and each mobile number is kept
+                  once.
+                </p>
+              </div>
+              <div class="csrcs" id="csrc"></div>
+            </section>
+            <div id="cpanel"></div>
+            <section class="card clist" style="gap: 14px">
+              <div class="foot">
+                <h2 class="q">Who are they?</h2>
+                <div class="acts cfind">
+                  <div class="seg" role="group" aria-label="Where the customer came from" id="cfil"></div>
+                  <input
+                    class="inp"
+                    id="csearch"
+                    type="search"
+                    placeholder="Search by name"
+                    aria-label="Search customers by name"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+              <div class="tw">
+                <table class="ctbl">
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Mobile</th>
+                      <th>Came from</th>
+                      <th>Location</th>
+                      <th>Visits</th>
+                      <th>Last seen</th>
+                      <th>Offers by WhatsApp</th>
+                      <th>Last answer</th>
+                    </tr>
+                  </thead>
+                  <tbody id="custRows"></tbody>
+                </table>
+              </div>
+              <p class="mu sm" id="custFoot"></p>
+            </section>
+          </section>
+
+          <section class="page" id="p-next" hidden>
+            <header class="top">
+              <div>
+                <h1 id="nextT"></h1>
+                <p class="sum" id="nextS"></p>
+              </div>
+            </header>
+            <section class="card empty">
+              <span class="kic" id="nextI"></span>
+              <h2 class="q">This page is next in line</h2>
+              <p class="mu" style="max-width: 420px">
+                We are designing one page at a time. This page keeps its place in the menu.
+              </p>
+              <button class="btn" type="button" data-go="dashboard">Back to the dashboard</button>
+            </section>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div class="kover" id="kover" hidden>
+      <div class="kbox" role="dialog" aria-modal="true" aria-label="Quick actions">
+        <div class="kin">
+          <span data-ic="search" data-s="20" style="display: inline-flex"></span
+          ><input
+            id="kq"
+            type="text"
+            placeholder="What are you looking for?"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="klist"
+            aria-autocomplete="list"
+            aria-label="Quick actions"
+          /><button type="button" class="kx" data-kclose tabindex="-1" aria-label="Close quick actions">
+            <kbd>Esc</kbd><span>Close</span>
+          </button>
+        </div>
+        <div class="klist" id="klist" role="listbox" aria-label="Quick actions"></div>
+        <div class="kfoot">
+          <span><kbd>↑</kbd><kbd>↓</kbd>to move</span><span><kbd>↵</kbd>to choose</span
+          ><span><kbd>Esc</kbd>to close</span>
+        </div>
+      </div>
+    </div>
+    <div id="tip" role="tooltip"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="js/00-sample-data.js"></script>
+    <script src="js/01-core.js"></script>
+    <script src="js/02-dashboard.js"></script>
+    <script src="js/03-pages.js"></script>
+    <script src="js/04-survey-flow.js"></script>
+    <script src="js/05-qr-form.js"></script>
+    <script src="js/06-wheel.js"></script>
+    <script src="js/07-stores.js"></script>
+    <script src="js/08-customers.js"></script>
+    <script src="js/09-shell.js"></script>
+    <script src="js/10-events.js"></script>
+    <script src="js/11-start.js"></script>
+  </body>
+</html>

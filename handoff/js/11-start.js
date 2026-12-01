@@ -1,0 +1,10 @@
+"use strict";
+initStatic();
+initWin();
+render();
+renderFlow();
+renderQR();
+renderWheel();
+renderStores();
+renderCust();
+show(location.hash.slice(1));

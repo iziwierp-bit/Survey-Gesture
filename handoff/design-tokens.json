@@ -1,0 +1,226 @@
+{
+  "_about": "Design values of the Survey Gesture admin portal prototype. Read from css/01-tokens.css and css/11-shell.css. The CSS files are the source; if they change, change this file too.",
+  "color": {
+    "primary": {
+      "value": "#1F68FC",
+      "css": "--p",
+      "use": "Buttons, active states, progress, links on white"
+    },
+    "ink": {
+      "value": "#023FBA",
+      "css": "--ink",
+      "use": "Labels and links in dark blue"
+    },
+    "soft": {
+      "value": "#DCE7FF",
+      "css": "--soft",
+      "use": "Soft blue fills"
+    },
+    "tint": {
+      "value": "#EEF3FF",
+      "css": "--tint",
+      "use": "Lightest blue fill"
+    },
+    "page": {
+      "value": "#F5F8FF",
+      "css": "--page",
+      "use": "Page background under the glass shell"
+    },
+    "sunken": {
+      "value": "#E6EEFF",
+      "css": "--sunk",
+      "use": "Sunken areas and wells"
+    },
+    "text": {
+      "value": "#000000",
+      "css": "--tx",
+      "use": "Main text"
+    },
+    "muted": {
+      "value": "#566481",
+      "css": "--mu",
+      "use": "Secondary text"
+    },
+    "track": {
+      "value": "#C3D6FE",
+      "css": "--track",
+      "use": "Progress tracks"
+    },
+    "line": {
+      "value": "#DCE6FB",
+      "css": "--line",
+      "use": "Hairlines and borders"
+    },
+    "secondBlue": {
+      "value": "#7FA6FD",
+      "css": "--c2",
+      "use": "Second series in charts"
+    },
+    "okay": {
+      "value": "#F2A93B",
+      "css": "--ok",
+      "use": "Amber: the 'Okay' answer, caution"
+    },
+    "bad": {
+      "value": "#E5484D",
+      "css": "--bad",
+      "use": "Red: the 'Bad' answer, errors"
+    },
+    "positiveText": {
+      "value": "#0A6B37",
+      "css": "--pos",
+      "use": "Text on a positive chip"
+    },
+    "positiveFill": {
+      "value": "#E3F6EA",
+      "css": "--posb",
+      "use": "Fill of a positive chip"
+    },
+    "warningText": {
+      "value": "#7A4A00",
+      "css": "--warn",
+      "use": "Text on a warning chip"
+    },
+    "warningFill": {
+      "value": "#FFF1D6",
+      "css": "--warnb",
+      "use": "Fill of a warning chip"
+    },
+    "negativeText": {
+      "value": "#B4232A",
+      "css": "--neg",
+      "use": "Text on a negative chip"
+    },
+    "negativeFill": {
+      "value": "#FDE8E8",
+      "css": "--negb",
+      "use": "Fill of a negative chip"
+    },
+    "dark": {
+      "value": "#0B1B4A",
+      "css": "--dark",
+      "use": "Navy for dark surfaces"
+    },
+    "shellBackground": {
+      "value": "#E8EDFB",
+      "use": "Body colour behind the coloured corner light"
+    }
+  },
+  "gradient": {
+    "logo": {
+      "value": "linear-gradient(90deg, #1F68FC, #8B5CF6 60%, #E54BC4)",
+      "use": "Active menu marker (drawn top to bottom, 180deg), highlights, the wheel"
+    },
+    "glass": {
+      "value": "linear-gradient(180deg, rgba(255,255,255,0.66), rgba(255,255,255,0.44))",
+      "css": "--glass",
+      "use": "Fill of every frosted card and the side menu"
+    }
+  },
+  "glass": {
+    "edge": {
+      "value": "rgba(255,255,255,0.9)",
+      "css": "--edge",
+      "use": "1px light border of a glass surface"
+    },
+    "hairline": {
+      "value": "rgba(30,56,150,0.1)",
+      "css": "--hair",
+      "use": "1px shadow line beside a glass edge"
+    },
+    "frost": {
+      "value": "saturate(1.8) blur(26px)",
+      "css": "--frost",
+      "use": "backdrop-filter of a glass surface"
+    }
+  },
+  "shadow": {
+    "card": {
+      "value": "0 26px 54px -32px rgba(30,48,130,0.45)",
+      "css": "--sh",
+      "use": "Cards. This value from css/11-shell.css replaces the earlier one in css/01-tokens.css."
+    }
+  },
+  "font": {
+    "family": {
+      "value": "Manrope",
+      "fallback": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "source": "Google Fonts, weights 400 500 600 700 800",
+      "note": "Set with the font shorthand in the CSS, for example '800 11px/16px Manrope'."
+    },
+    "arabicDisplay": {
+      "value": "Aref Ruqaa",
+      "weight": 700,
+      "use": "One Arabic line on the Wheel of Fortune winner card only"
+    },
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "heavy": 800
+    },
+    "sizesPx": {
+      "note": "Most common sizes in the CSS",
+      "tiny": 11,
+      "small": 12,
+      "body": 13,
+      "bodyLarge": 15,
+      "title": 16,
+      "heading": 22,
+      "pageTitle": 24,
+      "display": 30,
+      "dialNumber": 52
+    },
+    "base": {
+      "value": "500 14px/1.45 Manrope",
+      "use": "The body rule in css/02-base.css"
+    }
+  },
+  "radiusPx": {
+    "small": 8,
+    "control": 12,
+    "field": 14,
+    "tile": 16,
+    "panel": 18,
+    "card": "20 to 26, by card size",
+    "pill": 999,
+    "note": "Circles use 50%. Sizes are written directly in the CSS, not as variables."
+  },
+  "breakpointsPx": {
+    "phone": {
+      "max": 560
+    },
+    "narrow": {
+      "max": 719
+    },
+    "tablet": {
+      "max": 900,
+      "note": "Below this the side menu becomes a drawer opened from a menu button"
+    },
+    "smallLaptop": {
+      "max": 1180
+    },
+    "laptop": {
+      "max": 1359
+    },
+    "wide": {
+      "min": 1360
+    },
+    "shortLaptop": {
+      "note": "Extra rules when the window is at most 700 to 800 px high, so the main action stays visible on a 13-inch laptop"
+    }
+  },
+  "motion": {
+    "reducedMotion": "Every animation is switched off or shortened under prefers-reduced-motion: reduce",
+    "wheelSpinMs": "9000 (WSPIN in js/06-wheel.js)"
+  },
+  "checkedAtPx": [
+    "1440x720",
+    "1280x720",
+    "1024x720",
+    "800x700",
+    "390x844",
+    "320x640"
+  ]
+}

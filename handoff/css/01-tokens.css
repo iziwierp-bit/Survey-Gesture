@@ -1,0 +1,23 @@
+:root {
+  --p: #1f68fc;
+  --ink: #023fba;
+  --soft: #dce7ff;
+  --tint: #eef3ff;
+  --page: #f5f8ff;
+  --sunk: #e6eeff;
+  --tx: #000;
+  --mu: #566481;
+  --track: #c3d6fe;
+  --line: #dce6fb;
+  --c2: #7fa6fd;
+  --ok: #f2a93b;
+  --bad: #e5484d;
+  --pos: #0a6b37;
+  --posb: #e3f6ea;
+  --warn: #7a4a00;
+  --warnb: #fff1d6;
+  --neg: #b4232a;
+  --negb: #fde8e8;
+  --dark: #0b1b4a;
+  --sh: 0 1px 2px rgba(2, 63, 186, 0.04), 0 12px 32px -8px rgba(2, 63, 186, 0.1);
+}
