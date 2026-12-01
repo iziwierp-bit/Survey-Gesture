@@ -9,7 +9,7 @@ the store tablet, which may be connected to a TV.
 
 ## On the page
 
-Tabs: **Draw** (designed), **People** and **Winners** (placeholders).
+Tabs: **Draw** and **Winners** (designed), **People** (placeholder).
 
 The Draw tab has a step list on the left, a working store screen in the middle, and a note on the right.
 
@@ -35,12 +35,30 @@ The Draw tab has a step list on the left, a working store screen in the middle, 
   mobile number. Long first names are shortened.
 - Confetti falls once when the card opens. A tick sounds for each name and a chime for the winner.
 
+## The Winners tab
+
+A read-only list of the winners of this draw, in the order the wheel picked them.
+
+| Column | Shows |
+|---|---|
+| Winner | First name and one letter, as on the store screen |
+| Mobile | The last four digits only |
+| Prize | The prize that spin was for |
+| Picked | The time the system made the pick |
+| Message | Whether the WhatsApp message to the winner was sent, or "Switched off" when Tell the winner is off |
+| Prize collected | Changes to Collected when the cashier scans the winner's draw code |
+
+Above the table: how many winners are drawn, and which prizes are still to draw. Before the first spin the tab
+says "No winners yet" and links back to the draw. There are no buttons to add, remove or change a winner, and
+the draw code is never shown.
+
 ## Data it needs
 
 - The saved draw, its prizes and its rules.
 - The number of people in the draw from each source.
 - For the store screen: a stream of display names from the whole list, and each winner as the server picks it.
-- For People and Winners, when built: the entries, and the winners with prize and time.
+- For Winners: each winner with prize, time picked, message status and collection status.
+- For People, when built: the entries, with where each person joined.
 
 ## Rules for the real build
 
@@ -55,4 +73,5 @@ The Draw tab has a step list on the left, a working store screen in the middle, 
 ## Not real in the prototype
 
 The people are sample names. The sound is made in the browser with Web Audio, so there are no sound files.
-Nothing is saved and no message is sent.
+Nothing is saved and no message is sent. The Winners tab shows the spins of the current test run only, so
+it empties on Start again; message and collection status are fixed sample labels.

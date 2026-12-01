@@ -36,7 +36,7 @@ The page is chosen by the name after `#` in the address, for example `index.html
 | Results | Customers | `#customers` | Designed. The four ways to bring customers in are explained, not connected |
 | Collect feedback | Survey flow | `#survey-flow` | Designed, with a working tablet preview |
 | Collect feedback | QR | `#qr` | Form builder designed, with a working phone preview. Inbox and QR codes tabs are placeholders |
-| Collect feedback | Wheel of Fortune | `#wheel` | Draw builder designed, with a working store screen and sound. People and Winners tabs are placeholders |
+| Collect feedback | Wheel of Fortune | `#wheel` | Draw builder designed, with a working store screen and sound. Winners tab designed. People tab is a placeholder |
 | Stores | Kiosks | `#kiosk` | Designed. Adding a kiosk, changing its mode and resetting its password work on sample data |
 | Stores | Locations | `#locations` | Designed. Adding a location works on sample data |
 | Stores | Divisions | `#divisions` | Designed. Adding and removing a division work on sample data |
@@ -96,6 +96,10 @@ A lucky draw among the client's customers.
 - **Sound** (a tick for each name, a chime for the winner) is made in the browser with Web Audio and can be
   switched off in the Wheel step.
 - The message on the winner card and the Arabic line under it can be changed by the admin.
+- **The Winners tab** lists the winners of the draw in the order the wheel picked them: first name and one
+  letter, the last 4 digits of the mobile number, the prize, the time of the pick, whether the message was sent
+  and whether the prize was collected. It is read only. In the prototype the rows come from the spins of the
+  test run, and nothing is sent or collected.
 
 ### Locations, Divisions and Kiosks
 
@@ -167,8 +171,8 @@ there first, and `handoff/` is made again from it.
 
 ## What comes next
 
-Six parts are still placeholders: Settings, Support tickets, the QR Inbox and QR codes tabs, and the Wheel's
-People and Winners tabs. Arabic comes after the English design is approved.
+Five parts are still placeholders: Settings, Support tickets, the QR Inbox and QR codes tabs, and the Wheel's
+People tab. Arabic comes after the English design is approved.
 
 ## Ownership
 

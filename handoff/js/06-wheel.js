@@ -93,11 +93,6 @@ const WSTUB = {
     "People is next in line",
     "Everyone in the draw, one row for each mobile number, with where they joined: a tablet, a QR form or your uploaded list. You will upload a list here and see who was left out: repeated numbers, wrong numbers and staff.",
   ],
-  winners: [
-    "star",
-    "Winners is next in line",
-    "Every winner with the prize, the time of the spin, whether the message was sent and whether the prize was collected. Each spin keeps a record that nobody can change.",
-  ],
 };
 const WGIFT = (s) =>
   `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8S10.5 3 8 3a2.5 2.5 0 0 0 0 5h4zM12 8s1.5-5 4-5a2.5 2.5 0 0 1 0 5h-4z"/></svg>`;
@@ -486,8 +481,53 @@ function renderWheel() {
     wshow();
     return;
   }
+  stub.classList.toggle("empty", WH.tab !== "winners" || !WH.won.length);
+  if (WH.tab === "winners") {
+    renderWWin(stub);
+    return;
+  }
   const x = WSTUB[WH.tab];
   stub.innerHTML = `<span class="kic">${ic(x[0], 26)}</span><h2 class="q">${x[1]}</h2><p class="mu" style="max-width:460px">${x[2]}</p><button class="btn" type="button" data-wtab="draw">Back to the draw</button>`;
+}
+// ---------- Winners: the winners of this draw, in the order the wheel picked them. Read only: the system picked
+// them, and nobody can add, remove or change one. A row shows a first name, one letter and the last 4 digits, as
+// the store screen does. The draw code is never shown. In this preview the rows come from the spins of the test run.
+function renderWWin(box) {
+  const q = wqueue(),
+    won = WH.won,
+    left = q.slice(won.length),
+    tell = wstep("tell").on;
+  if (!won.length) {
+    box.innerHTML = `<span class="kic">${ic("star", 26)}</span><h2 class="q">No winners yet</h2><p class="mu" style="max-width:460px">Start the wheel on the store screen. Each spin adds its winner here, with the prize and the time of the pick.</p><button class="btn" type="button" data-wtab="draw">Go to the draw</button>`;
+    return;
+  }
+  const hm = (d) => d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }),
+    tip = (t, x, l) => `<span class="chip idle" tabindex="0" data-tt="${t}" data-tip="${x}">${l}</span>`;
+  const msg = tell
+    ? tip(
+        "Message to the winner",
+        "Sending by WhatsApp is not connected in this preview. In the live system the winner gets the prize, the store, their draw code and the last day to collect.",
+        "Not sent in this preview",
+      )
+    : tip(
+        "Message to the winner",
+        "Tell the winner is switched off in the steps of this draw.",
+        "Switched off",
+      );
+  const got = tip(
+    "Prize collected",
+    "It changes to Collected when the cashier scans the draw code of the winner.",
+    "Not collected yet",
+  );
+  const rest = [...new Set(left)]
+    .map(
+      (i) =>
+        `${esc(WH.prizes[i].n)}${left.filter((x) => x === i).length > 1 ? " (" + left.filter((x) => x === i).length + ")" : ""}`,
+    )
+    .join(", ");
+  box.innerHTML = `<div class="foot" style="align-self:stretch"><div><h2 class="q">Who won?</h2><p class="mu sm" style="margin-top:4px">${won.length} of ${wplural(q.length, "winner")} drawn in this test run of ${esc(WH.name)}.${left.length ? ` Still to draw: ${rest}.` : " The draw is complete."}</p></div><button class="ghost" type="button" data-wtab="draw" style="margin:0">Back to the draw</button></div>
+<div class="tw" style="align-self:stretch"><table class="ctbl"><thead><tr><th>Winner</th><th>Mobile</th><th>Prize</th><th>Picked</th><th>Message</th><th>Prize collected</th></tr></thead><tbody>${won.map((w, k) => `<tr data-won="${k}"><td><span class="cn b">${esc(wname(w))}</span></td><td>05•• ••• ${w.last4}</td><td>${esc(WH.prizes[w.p] ? WH.prizes[w.p].n : "–")}</td><td>Today, ${hm(w.t)}</td><td>${msg}</td><td>${got}</td></tr>`).join("")}</tbody></table></div>
+<p class="mu sm" style="align-self:stretch">The system picked every winner. Nobody can add, remove or change a winner here. Draw codes are never shown: each winner gets theirs by WhatsApp.</p>`;
 }
 // the name window works like a reel: the name that was showing leaves at the top while the next one comes up from
 // below. Fast names are a blur; as the wheel slows, each name can be read. "land" is the winner: it stops with a small
@@ -630,7 +670,7 @@ function wspin() {
     i = wrand(n);
     tries++;
   } while (whaswon(i) || (tries < 2000 && wnamewon(i))); // the same chance for everyone who can still win
-  WH.pick = { ...wperson(i), p: q[WH.k] };
+  WH.pick = { ...wperson(i), p: q[WH.k], t: new Date() };
   WH.spinning = true;
   WH.rot += 360 * WTURNS + wrand(360);
   const run = WH.run,

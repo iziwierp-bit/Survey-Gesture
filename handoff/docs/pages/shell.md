@@ -34,4 +34,4 @@ or an action. Arrow keys move, Enter chooses, Esc closes. Focus returns to where
 
 ## Placeholders still to design
 
-Settings, Support tickets, the QR Inbox and QR codes tabs, and the Wheel's People and Winners tabs.
+Settings, Support tickets, the QR Inbox and QR codes tabs, and the Wheel's People tab.
